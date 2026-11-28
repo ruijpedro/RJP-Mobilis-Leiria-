@@ -6,7 +6,7 @@ import {findJourneyStopCoordinates} from './mapJourney.js';
 export function buildEstimatedVehicleIndex(data,osmStops=[],osmRoutes=[]){
  const stops=new Map((data?.stops||[]).map(s=>[s.stop_id,s]));
  const routes=new Map((data?.routes||[]).map(r=>[r.route_id,r]));
- const coords=new Map([...stops].map(([id,s])=>[id,findJourneyStopCoordinates(s,osmStops)]));
+ const coords=new Map([...stops].map(([id,s])=>[id,findJourneyStopCoordinates(s,osmStops,{approximateVehicle:true})]));
  const shapes=new Map();
  for(const p of data?.shapes||[]){
   if(!p.shape_id||!String(p.shape_pt_lat??'').trim()||!String(p.shape_pt_lon??'').trim())continue;
@@ -23,7 +23,7 @@ export function buildEstimatedVehicleIndex(data,osmStops=[],osmRoutes=[]){
   rows:(grouped.get(trip.trip_id)||[]).sort((a,b)=>Number(a.stop_sequence)-Number(b.stop_sequence)).map(s=>({
    ...s,name:stops.get(s.stop_id)?.stop_name||s.stop_id,point:coords.get(s.stop_id),
    arrival:seconds(s.arrival_time),departure:seconds(s.departure_time)
-  }))})).filter(x=>x.rows.length>=2).map(x=>({...x,rows:x.rows.map((row,i)=>({...row,...(()=>{const line=x.route?.route_short_name;const shape=shapes.get(x.trip.shape_id);const official=shape?matchVehiclePath(row.point,x.rows[i+1]?.point,line,[{ref:line,shape_segments:[shape]}]):null;const bridgePaths=Object.create(null);for(let j=i+2;j<Math.min(x.rows.length,i+11);j++){const target=x.rows[j];const p=(shape?matchVehiclePath(row.point,target.point,line,[{ref:line,shape_segments:[shape]}]):null)||matchVehiclePath(row.point,target.point,line,osmRoutes);if(p)bridgePaths[target.stop_id]=p;}return {path:official||matchVehiclePath(row.point,x.rows[i+1]?.point,line,osmRoutes),officialPath:!!official,bridgePaths};})()}))}));
+  }))})).filter(x=>x.rows.length>=2).map(x=>({...x,rows:x.rows.map((row,i)=>({...row,...(()=>{const line=x.route?.route_short_name;const shape=shapes.get(x.trip.shape_id);const official=shape?matchVehiclePath(row.point,x.rows[i+1]?.point,line,[{ref:line,shape_segments:[shape]}]):null;const bridgePaths=Object.create(null);for(let j=i+2;j<Math.min(x.rows.length,i+11);j++){const target=x.rows[j];const p=(shape?matchVehiclePath(row.point,target.point,line,[{ref:line,shape_segments:[shape]}]):null)||matchVehiclePath(row.point,target.point,line,osmRoutes);if(p)bridgePaths[j]=p;}return {path:official||matchVehiclePath(row.point,x.rows[i+1]?.point,line,osmRoutes),officialPath:!!official,bridgePaths};})()}))}));
 }
 export function estimatedVehicles(index,data,now=new Date(),diagnostic=null){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]));
@@ -49,7 +49,7 @@ export function estimatedVehicles(index,data,now=new Date(),diagnostic=null){
     if(diagnostic)diagnostic[route?.route_short_name||'?'].mapped++;
     const f=t<=a.departure?0:(t-a.departure)/(b.arrival-a.departure);
     const ratio=gap?Math.max(0,Math.min(1,(t-start.departure)/(end.arrival-start.departure))):f;
-    const bridge=gap?start.bridgePaths?.[end.stop_id]:null;
+    const bridge=gap?start.bridgePaths?.[right]:null;
     const point=pointOnVehiclePath(gap?bridge:a.path,ratio)||[start.point[0]+ratio*(end.point[0]-start.point[0]),start.point[1]+ratio*(end.point[1]-start.point[1])];
     result.push({id:trip.trip_id+':'+serviceDay.toDateString(),tripId:trip.trip_id,
      line:route?.route_short_name||'?',routeId:trip.route_id,headsign:trip.trip_headsign||route?.route_long_name||'',
