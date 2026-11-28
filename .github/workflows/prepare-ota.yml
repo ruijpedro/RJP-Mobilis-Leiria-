@@ -53,7 +53,7 @@ jobs:
       - name: Instalar e validar dados
         run: |
           npm install --no-audit --no-fund
-          npm test
+          REQUIRE_FULL_FLEET=1 npm test
           node scripts/audit_network.mjs
           python scripts/verify_osm_data.py
           python -m pip install --disable-pip-version-check Pillow
