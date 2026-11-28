@@ -3,7 +3,7 @@ import {canonicalStopName} from './stopMatching.js';
 
 // Desenho esquemático. Não representa as ruas nem caminhos para atravessar.
 // Só usa coordenadas atribuídas à paragem ou um único candidato OSM por nome.
-export function findJourneyStopCoordinates(stop,osmStops=[]){
+export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=false}={}){
  if(!stop)return null;
  const valid=v=>v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v));
  if(valid(stop.stop_lat)&&valid(stop.stop_lon)){
@@ -13,7 +13,7 @@ export function findJourneyStopCoordinates(stop,osmStops=[]){
  const name=canonicalStopName(stop.stop_name);
  if(!name||name==='paragem sem nome')return null;
  const matches=osmStops.filter(s=>sameReviewedStopName(stop.stop_name,s.stop_name)&&valid(s.stop_lat)&&valid(s.stop_lon)&&Number(s.stop_lat)>=39&&Number(s.stop_lat)<=41&&Number(s.stop_lon)>=-9.5&&Number(s.stop_lon)<=-7.5);
- if(!matches.length)return null;
+ if(!matches.length||(!approximateVehicle&&matches.length!==1))return null;
  const points=matches.map(s=>[Number(s.stop_lat),Number(s.stop_lon)]);
  // Nearby opposite platforms can share an approximate vehicle anchor.
  // Never merge distant homonyms; this does not establish boarding platform.
