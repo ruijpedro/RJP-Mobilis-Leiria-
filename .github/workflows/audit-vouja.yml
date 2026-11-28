@@ -47,6 +47,25 @@ jobs:
           if not any(r['links'] for r in results):
               raise SystemExit('No usable public references collected')
           PY
+      - name: Inspect public client references
+        run: |
+          python3 - <<'PY'
+          import json,re,urllib.request
+          from pathlib import Path
+          root=Path('vouja-review')
+          links=json.loads((root/'links.json').read_text())
+          paths=sorted({x['url'] for row in links for x in row['links'] if re.fullmatch(r'/assets/(?:index|shared)-[A-Za-z0-9_-]+\.js',x['url'])})
+          report={}
+          for path in paths:
+              with urllib.request.urlopen('https://javou.pt'+path,timeout=25) as response:
+                  data=response.read(8000001)
+              if len(data)>8000000: continue
+              source=data.decode(errors='replace')
+              refs=sorted(set(re.findall(r'https?://[A-Za-z0-9._:/?&=%-]+|/(?:api|gtfs|feeds)/[A-Za-z0-9._/-]+',source)))
+              report[path]=[x for x in refs if re.search(r'api|gtfs|feed|mobilis|javou|transit',x,re.I)][:200]
+          (root/'client-references.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
