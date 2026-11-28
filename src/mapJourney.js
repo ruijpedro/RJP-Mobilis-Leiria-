@@ -12,7 +12,8 @@ export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=
  }
  const name=canonicalStopName(stop.stop_name);
  if(!name||name==='paragem sem nome')return null;
- const matches=osmStops.filter(s=>sameReviewedStopName(stop.stop_name,s.stop_name)&&valid(s.stop_lat)&&valid(s.stop_lon)&&Number(s.stop_lat)>=39&&Number(s.stop_lat)<=41&&Number(s.stop_lon)>=-9.5&&Number(s.stop_lon)<=-7.5);
+ const lookupName=approximateVehicle?String(stop.stop_name).replace(/\s*\((?:ida|regresso)\)\s*$/i,''):stop.stop_name;
+ const matches=osmStops.filter(s=>sameReviewedStopName(lookupName,s.stop_name)&&valid(s.stop_lat)&&valid(s.stop_lon)&&Number(s.stop_lat)>=39&&Number(s.stop_lat)<=41&&Number(s.stop_lon)>=-9.5&&Number(s.stop_lon)<=-7.5);
  if(!matches.length||(!approximateVehicle&&matches.length!==1))return null;
  const points=matches.map(s=>[Number(s.stop_lat),Number(s.stop_lon)]);
  // Nearby opposite platforms can share an approximate vehicle anchor.
