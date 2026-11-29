@@ -10,7 +10,7 @@ let lastAutomaticCheck=0;
 let pendingCheck=null;
 let preparedVersion=null;
 
-export const nativeOtaAvailable=()=>Capacitor.isNativePlatform();
+export const nativeOtaAvailable=()=>Capacitor.isNativePlatform()&&import.meta.env.VITE_DISTRIBUTION!=='play';
 export async function otaReady(){
  if(!nativeOtaAvailable())return;
  await CapacitorUpdater.notifyAppReady();
