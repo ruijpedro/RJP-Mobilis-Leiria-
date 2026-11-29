@@ -1,9 +1,9 @@
-name: Preparar OTA 1.11.0 sem publicar
+name: Preparar OTA 1.12.0 sem publicar
 
 on:
   workflow_dispatch:
   push:
-    branches: [motor-3-experimental]
+    branches: [main]
     paths: ['.github/workflows/prepare-ota.yml']
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
           node-version: '22'
       - name: Validar APK base e versão
         env:
-          OTA_VERSION: 1.11.0
+          OTA_VERSION: 1.12.0
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -62,7 +62,7 @@ jobs:
           python scripts/verify_web_icons.py
       - name: Empacotar e calcular checksum SHA-256
         env:
-          OTA_VERSION: 1.11.0
+          OTA_VERSION: 1.12.0
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -86,7 +86,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: RJP-Mobilis-OTA-1.11.0
+          name: RJP-Mobilis-OTA-1.12.0
           path: |
             rjp-mobilis-ota-v*.zip
             ota-manifest-pending.json
