@@ -1,8 +1,8 @@
 {
   "appId": "pt.rjp.mobilisleiria",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "minNativeVersion": "1.10.17",
-  "url": "https://github.com/ruijpedro/RJP-Mobilis-Leiria-/releases/download/ota-v1.11.0/rjp-mobilis-ota-v1.11.0.zip",
-  "checksum": "b786a8df8529f6f1a2d5f5547cf2bd5d71171f2cab7dbd4fc9961d6f4e1cf610",
-  "notes": "Atualiza\u00e7\u00e3o Web OTA RJP Mobilis 1.11.0"
+  "url": "https://github.com/ruijpedro/RJP-Mobilis-Leiria-/releases/download/ota-v1.12.0/rjp-mobilis-ota-v1.12.0.zip",
+  "checksum": "564b7d6ae4a9180445889bdded7325596d86dc3c8781fe090e3854fd49c1af80",
+  "notes": "Atualiza\u00e7\u00e3o Web OTA RJP Mobilis 1.12.0"
 }
