@@ -14,7 +14,7 @@ export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=
  if(!name||name==='paragem sem nome')return null;
  const lookupName=approximateVehicle?String(stop.stop_name).replace(/\s*\((?:ida|regresso)\)\s*$/i,''):stop.stop_name;
  // Approximate locality anchors, restricted to vehicle display, supported by published route sequences.
- const localityAnchors={'brogal':'Rua do Cruzeiro (Brogal)','pousos':'Junta Freguesia Pousos','av bernardo pimenta estadio':'Estádio Magalhães Pessoa'};
+ const localityAnchors={'brogal':'Rua do Cruzeiro (Brogal)','pousos':'Junta Freguesia Pousos',[canonicalStopName('Av. Bernardo Pimenta (Estádio)')]:'Estádio Magalhães Pessoa'};
  const anchorName=approximateVehicle?(localityAnchors[canonicalStopName(lookupName)]||lookupName):lookupName;
  const matches=osmStops.filter(s=>sameReviewedStopName(anchorName,s.stop_name)&&valid(s.stop_lat)&&valid(s.stop_lon)&&Number(s.stop_lat)>=39&&Number(s.stop_lat)<=41&&Number(s.stop_lon)>=-9.5&&Number(s.stop_lon)<=-7.5);
  if(!matches.length||(!approximateVehicle&&matches.length!==1))return null;
