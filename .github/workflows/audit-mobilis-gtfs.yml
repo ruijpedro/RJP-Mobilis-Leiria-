@@ -1,0 +1,41 @@
+name: Motor 4 - Auditar GTFS Mobilis
+on:
+  workflow_dispatch:
+  push:
+    branches: [motor-3-experimental]
+    paths: ['.github/workflows/audit-mobilis-gtfs.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect public feed candidates
+        run: |
+          mkdir -p audit
+          python3 - <<'PY'
+          import urllib.request, zipfile, io, csv, json, hashlib
+          sources={'RDL':'1NqcOk8IrlV73TBonJAxpzIUTjaAjF27M','RDL-II':'192Qat2jJKyv5hhO8T3eVT70M5NB0dtXC'}
+          report={}
+          for name,id in sources.items():
+            url='https://drive.google.com/uc?export=download&id='+id
+            try:
+              with urllib.request.urlopen(url,timeout=40) as response:
+                data=response.read(50000001)
+              if len(data)>50000000: raise ValueError('Size limit')
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                if sum(x.file_size for x in z.infolist())>250000000: raise ValueError('Uncompressed size limit')
+                required=['agency.txt','routes.txt','trips.txt','stops.txt','stop_times.txt']
+                if not set(required).issubset(z.namelist()): raise ValueError('Missing required tables')
+                def rows(p):
+                  with z.open(p) as f: return list(csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig')))
+                report[name]={'url':url,'sha256':hashlib.sha256(data).hexdigest(),'files':z.namelist(),'routes':[{'id':x.get('route_id'),'line':x.get('route_short_name')} for x in rows('routes.txt')],'stops':len(rows('stops.txt')),'trips':len(rows('trips.txt')),'calendar':rows('calendar.txt')[:50] if 'calendar.txt' in z.namelist() else [],'status':'candidate only; license and dates require review'}
+            except Exception as e:
+              report[name]={'url':url,'error':str(e)}
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          with open('audit/report.json','w') as f: json.dump(report,f,ensure_ascii=False,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobilis-gtfs-audit
+          path: audit/
