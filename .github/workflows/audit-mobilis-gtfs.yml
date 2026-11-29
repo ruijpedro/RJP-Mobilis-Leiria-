@@ -28,8 +28,14 @@ jobs:
                 required=['agency.txt','routes.txt','trips.txt','stops.txt','stop_times.txt']
                 if not set(required).issubset(z.namelist()): raise ValueError('Missing required tables')
                 def rows(p):
-                  with z.open(p) as f: return list(csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig')))
-                report[name]={'url':url,'sha256':hashlib.sha256(data).hexdigest(),'files':z.namelist(),'routes':[{'id':x.get('route_id'),'line':x.get('route_short_name')} for x in rows('routes.txt')],'stops':len(rows('stops.txt')),'trips':len(rows('trips.txt')),'calendar':rows('calendar.txt')[:50] if 'calendar.txt' in z.namelist() else [],'status':'candidate only; license and dates require review'}
+                  with z.open(p) as f:
+                    raw=f.read().decode('utf-8-sig')
+                    try: dialect=csv.Sniffer().sniff(raw[:8192],delimiters=',;\t')
+                    except csv.Error: dialect=csv.excel
+                    records=list(csv.DictReader(io.StringIO(raw),dialect=dialect))
+                    print(p, 'bytes',len(raw),'records',len(records),'headers',list(records[0]) if records else [])
+                    return records
+                report[name]={'url':url,'sha256':hashlib.sha256(data).hexdigest(),'files':z.namelist(),'routes':[{'id':x.get('route_id'),'line':x.get('route_short_name')} for x in rows('routes.txt')],'stops':len(rows('stops.txt')),'trips':len(rows('trips.txt')),'calendar':rows('calendar.txt')[:50] if 'calendar.txt' in z.namelist() else [],'agency':rows('agency.txt'),'feed_info':rows('feed_info.txt') if 'feed_info.txt' in z.namelist() else [],'status':'candidate only; license and dates require review'}
             except Exception as e:
               report[name]={'url':url,'error':str(e)}
           print(json.dumps(report,ensure_ascii=False,indent=2))
