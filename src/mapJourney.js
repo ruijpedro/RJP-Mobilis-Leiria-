@@ -1,8 +1,9 @@
+import {sameReviewedStopName} from './stopNameLookup.js';
 import {canonicalStopName} from './stopMatching.js';
 
 // Desenho esquemático. Não representa as ruas nem caminhos para atravessar.
 // Só usa coordenadas atribuídas à paragem ou um único candidato OSM por nome.
-export function findJourneyStopCoordinates(stop,osmStops=[]){
+export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=false}={}){
  if(!stop)return null;
  const valid=v=>v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v));
  if(valid(stop.stop_lat)&&valid(stop.stop_lon)){
@@ -11,9 +12,17 @@ export function findJourneyStopCoordinates(stop,osmStops=[]){
  }
  const name=canonicalStopName(stop.stop_name);
  if(!name||name==='paragem sem nome')return null;
- const matches=osmStops.filter(s=>canonicalStopName(s.stop_name)===name&&valid(s.stop_lat)&&valid(s.stop_lon));
- if(matches.length!==1)return null;
- return [Number(matches[0].stop_lat),Number(matches[0].stop_lon)];
+ const lookupName=approximateVehicle?String(stop.stop_name).replace(/\s*\((?:ida|regresso)\)\s*$/i,''):stop.stop_name;
+ // Approximate locality anchors, restricted to vehicle display, supported by published route sequences.
+ const localityAnchors={'brogal':'Rua do Cruzeiro (Brogal)','pousos':'Junta Freguesia Pousos','av bernardo pimenta estadio':'Estádio Magalhães Pessoa'};
+ const anchorName=approximateVehicle?(localityAnchors[canonicalStopName(lookupName)]||lookupName):lookupName;
+ const matches=osmStops.filter(s=>sameReviewedStopName(anchorName,s.stop_name)&&valid(s.stop_lat)&&valid(s.stop_lon)&&Number(s.stop_lat)>=39&&Number(s.stop_lat)<=41&&Number(s.stop_lon)>=-9.5&&Number(s.stop_lon)<=-7.5);
+ if(!matches.length||(!approximateVehicle&&matches.length!==1))return null;
+ const points=matches.map(s=>[Number(s.stop_lat),Number(s.stop_lon)]);
+ // Nearby opposite platforms can share an approximate vehicle anchor.
+ // Never merge distant homonyms; this does not establish boarding platform.
+ for(const p of points)for(const q of points)if(Math.hypot((p[0]-q[0])*111000,(p[1]-q[1])*86000)>100)return null;
+ return [points.reduce((n,p)=>n+p[0],0)/points.length,points.reduce((n,p)=>n+p[1],0)/points.length];
 }
 export function journeyLegPaths(journey,data,osmStops=[]){
  if(!journey?.legs?.length||!data)return [];
