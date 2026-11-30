@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "source": "IMT STePP — Leiria.zip",
+  "auditDate": "2026-11-30",
+  "services": [
+    {
+      "line": "270",
+      "operator": "RDL - Rodoviária do Lis II, unipessoal LDA",
+      "name": "Leiria - Porto de Mós",
+      "serviceIds": [
+        77579,
+        77713,
+        77796,
+        77794,
+        77793,
+        77790,
+        77792,
+        77791,
+        77795
+      ],
+      "status": "Validado",
+      "scheduleYear": 2024,
+      "active": false
+    },
+    {
+      "line": "5983",
+      "operator": "RDL - Rodoviária do Lis II, unipessoal LDA",
+      "name": "Leiria - Alcogulhe (via Mourã)",
+      "serviceIds": [
+        77611
+      ],
+      "status": "Validado",
+      "scheduleYear": 2024,
+      "active": false
+    }
+  ],
+  "unresolved": [
+    "23",
+    "26"
+  ],
+  "note": "Historical service inventory only; current schedules and boarding locations require validation."
+}
