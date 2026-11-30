@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "source": "https://parou.pt/paragens/mobilis-leiria",
+  "observedScheduleDate": "2026-11-29",
+  "stops": [
+    {
+      "stop_id": "mobilis_leiria:lra_0193",
+      "stop_name": "Telheiro (R. Imaculada Conceição 127)",
+      "stop_lat": 39.71404,
+      "stop_lon": -8.80158,
+      "lines": [
+        "3",
+        "23"
+      ],
+      "source": "user-supplied PAROU stop page",
+      "verifiedAgainstIMT": false
+    }
+  ],
+  "notes": "Reference only; confirm reuse terms and IMT match before runtime integration. No GPS or current service confirmation."
+}
