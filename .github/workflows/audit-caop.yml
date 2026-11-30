@@ -23,8 +23,8 @@ jobs:
           done | tee review/schema.txt
           test -s review/schema.txt
           gpkg=$(find /tmp/caop -iname '*.gpkg' -print -quit)
-          ogr2ogr -f GeoJSON -t_srs EPSG:4326 review/leiria.geojson "$gpkg" cont_municipios -where "codigo = '1009'"
-          python3 -c 'import json; f=json.load(open("review/leiria.geojson"))["features"]; assert len(f)==1 and f[0]["geometry"]["type"] in ("Polygon","MultiPolygon"); print(f[0]["properties"])'
+          ogr2ogr -f GeoJSON -t_srs EPSG:4326 review/leiria.geojson "$gpkg" cont_municipios -where "municipio = 'Leiria'"
+          python3 -c 'import json; f=json.load(open("review/leiria.geojson"))["features"]; assert len(f)==1 and f[0]["geometry"]["type"] in ("Polygon","MultiPolygon"); assert f[0]["properties"]["municipio"].casefold()=="leiria"; print(f[0]["properties"])'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
