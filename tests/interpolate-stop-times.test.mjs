@@ -72,7 +72,7 @@ test('transbordo após hora aproximada exige margem conservadora',()=>{
  assert.equal(journeys[0].estimated,true);
 });
 
-test('excerto da linha 3 interpola apenas entre Largo da República e Estádio',()=>{
+test('excerto da linha 23 interpola apenas entre Largo da República e Estádio',()=>{
  const services=read('official-line3-2026.json').services;
  const outbound=services.filter(x=>x.direction.startsWith('Telheiro'));
  const line3=officialSchedulesToGTFS({schemaVersion:1,services:outbound});
