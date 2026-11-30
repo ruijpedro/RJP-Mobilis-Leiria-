@@ -17,7 +17,15 @@ export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=
  // Municipal procurement annex, TIL Avenida Bernardo Pimenta: building reference, not boarding bay.
  // https://www.anogov.com/cm-leiria/faces/app/downloadDiretoDocumento?docId=366605&fichId=458562&lang=en&papId=14165
  if(approximateVehicle&&canonicalStopName(lookupName)===canonicalStopName('Av. Bernardo Pimenta (Terminal)'))return [39.750815,-8.810974];
- const localityAnchors={'brogal':'Rua do Cruzeiro (Brogal)','pousos':'Junta Freguesia Pousos',[canonicalStopName('Av. Bernardo Pimenta (Estádio)')]:'Estádio Magalhães Pessoa'};
+ const localityAnchors={
+ // Locality-level estimates only; never used for passenger boarding coordinates.
+ [canonicalStopName('São Romão/Isla')]:'Escola Profissional / ISLA',
+ [canonicalStopName('Milagres (X)')]:'Milagres (Rotunda)',
+ [canonicalStopName('Marrazes')]:'Estrada de S. Tiago / JF Marrazes',
+ [canonicalStopName('Azoia')]:'Junta Freguesia Azoia',
+ [canonicalStopName('Parceiros')]:'Junta Freguesia Parceiros',
+ [canonicalStopName('Casal dos Matos')]:'Casal dos Matos (X)',
+ 'brogal':'Rua do Cruzeiro (Brogal)','pousos':'Junta Freguesia Pousos',[canonicalStopName('Av. Bernardo Pimenta (Estádio)')]:'Estádio Magalhães Pessoa'};
  const anchorName=approximateVehicle?(localityAnchors[canonicalStopName(lookupName)]||lookupName):lookupName;
  const matches=osmStops.filter(s=>sameReviewedStopName(anchorName,s.stop_name)&&valid(s.stop_lat)&&valid(s.stop_lon)&&Number(s.stop_lat)>=39&&Number(s.stop_lat)<=41&&Number(s.stop_lon)>=-9.5&&Number(s.stop_lon)<=-7.5);
  if(!matches.length||(!approximateVehicle&&matches.length!==1))return null;
