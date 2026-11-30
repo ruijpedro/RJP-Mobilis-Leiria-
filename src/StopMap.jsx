@@ -143,6 +143,8 @@ export default function StopMap({data,date,onPick,onPlan,geo,onLocate,journey=nu
    const marker=L.marker([a,b],{icon:markerIconFor(info),title:stop.stop_name,
      alt:stop.stop_name+'; '+(info.routeLines.length?'linhas identificadas '+info.routeLines.join(', '):'linhas ainda sem correspondência publicada')});
    const name=escapeHTML(stop.stop_name);
+   const groups=association.status==='position'&&association.stop&&data?stopTimetableSummary(data,association.stop.stop_id,date).groups:(data?nameBasedStopTimetable(data,stop.stop_name,date)?.groups||[]:[]);
+   const poster=groups.map(g=>'<section style="margin:8px 0;border-top:1px solid #ddd;padding-top:6px"><b style="display:inline-block;background:'+escapeHTML(routeColor(g.line))+';color:white;border-radius:6px;padding:4px 8px">'+escapeHTML(g.line)+'</b> <b>'+escapeHTML(g.direction)+'</b><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px">'+g.departures.map(d=>'<span style="border:1px solid #ccc;border-radius:4px;padding:3px 5px">'+escapeHTML((d.estimated?'≈ ':'')+d.time.slice(0,5))+'</span>').join('')+'</div></section>').join('');
    const schedule=info.departures.length?((info.nameOnlyEstimate?'<p class="popup-warning">Horários por nome: sentido e plataforma por confirmar.</p>':'')+info.departures.slice(0,3).map(d=>
      '<div class="popup-departure"><b>Linha '+escapeHTML(d.line)+'</b> · '+escapeHTML((d.estimated?'≈ ':'')+d.time.slice(0,5))+
      ' · '+escapeHTML(d.headsign||'sentido não indicado')+'</div>').join('')):
@@ -153,9 +155,9 @@ export default function StopMap({data,date,onPick,onPlan,geo,onLocate,journey=nu
    const warning=info.nameOnlyEstimate?'<p class="popup-warning">Estimativas sujeitas aos horários publicados pela Mobilis. Confirma a plataforma.</p>':association.status==='name-only'?
       '<p class="popup-warning">Correspondência só pelo nome. Confirma a plataforma e o sentido.</p>':
       association.status==='position'?'':'<p class="popup-warning">Paragem OSM sem correspondência segura aos horários digitais.</p>';
-   marker.bindPopup('<div class="stop-popup"><strong>🚌 '+name+'</strong>'+warning+reported+schedule+
-     '<small>Horários programados, não localização em tempo real.</small>'+(official?'<div class="popup-official">'+official+'</div>':'')+'</div>',{maxWidth:295});
-   marker.on('click',()=>setActive(stop));
+   marker.bindPopup('<div class="stop-popup"><strong>🚌 '+name+'</strong>'+warning+reported+'<div style="font-weight:700;margin-top:8px">Próximas passagens</div>'+schedule+(poster?'<details open style="margin-top:10px"><summary><b>Horários do dia completo</b></summary><div style="max-height:240px;overflow-y:auto">'+poster+'</div></details>':'')+
+     '<small>Horários programados, não localização em tempo real.</small>'+(official?'<div class="popup-official">'+official+'</div>':'')+'</div>',{maxWidth:330});
+   marker.on('click',()=>{setActive(stop);setShowAllDay(true);});
    g.addLayer(marker);
   }
   if(networkFilter!=='urban'&&!line&&!osmLine)for(const stop of regionalStops){
