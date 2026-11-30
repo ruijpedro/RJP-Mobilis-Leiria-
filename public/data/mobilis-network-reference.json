@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-11-30",
+  "reference": "https://parou.pt/linhas/mobilis-leiria",
+  "expectedStops": 167,
+  "expectedRoutes": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "23",
+    "26"
+  ],
+  "reverseRouteReferences": {
+    "23": "3",
+    "26": "6"
+  },
+  "referenceOnly": true,
+  "liveGps": false,
+  "originalFeedStatus": "unavailable",
+  "sources": [
+    "https://trilhoapp.com/fontes/",
+    "https://sites.gtfs.zone/countries/pt/",
+    "https://www.trenmo.com/projectos/"
+  ]
+}
