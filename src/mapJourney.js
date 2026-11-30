@@ -18,6 +18,9 @@ export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=
  // https://www.anogov.com/cm-leiria/faces/app/downloadDiretoDocumento?docId=366605&fichId=458562&lang=en&papId=14165
  if(approximateVehicle&&canonicalStopName(lookupName)===canonicalStopName('Av. Bernardo Pimenta (Terminal)'))return [39.750815,-8.810974];
  const localityAnchors={
+ // Published line 7 sequence: Vidigal de Baixo precedes Escola Básica and Vidigal de Cima.
+ // The school is a locality reference for the timetable's generic Vidigal anchor, not an exact timed stop.
+ [canonicalStopName('Vidigal')]:'Escola Básica do Vidigal',
  // Locality-level estimates only; never used for passenger boarding coordinates.
  [canonicalStopName('São Romão/Isla')]:'Escola Profissional / ISLA',
  [canonicalStopName('Milagres (X)')]:'Milagres (Rotunda)',
