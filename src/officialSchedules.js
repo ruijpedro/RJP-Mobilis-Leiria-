@@ -59,7 +59,7 @@ export function sharedOfficialStopIds(services){
  return canonical;
 }
 export function officialSchedulesToGTFS(payload){
- const services=validateOfficialSchedule(payload);
+ const services=validateOfficialSchedule(payload).map(s=>({...s,line:String(s.line)==='3'&&s.direction.startsWith('Telheiro →')?'23':String(s.line)==='6'&&s.direction.startsWith('Parceiros (Azoia) →')?'26':s.line}));
  const shared=sharedOfficialStopIds(services);
  const routes=[],stops=[],trips=[],stopTimes=[],calendar=[];
  const routeSeen=new Set(),stopSeen=new Set();
