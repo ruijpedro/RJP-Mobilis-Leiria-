@@ -17,7 +17,12 @@ export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=
  // Municipal procurement annex, TIL Avenida Bernardo Pimenta: building reference, not boarding bay.
  // https://www.anogov.com/cm-leiria/faces/app/downloadDiretoDocumento?docId=366605&fichId=458562&lang=en&papId=14165
  if(approximateVehicle&&canonicalStopName(lookupName)===canonicalStopName('Av. Bernardo Pimenta (Terminal)'))return [39.750815,-8.810974];
+ // IMT STePP Leiria, paragens, EPSG:3857 transformed to WGS84.
+ // Mean of nearby platforms; locality estimates only, not verified timed boarding stops.
+ const imtAnchors={'telheiro':[39.7100885,-8.799195],'cruz da areia':[39.726761,-8.8072025]};
+ if(approximateVehicle&&Object.hasOwn(imtAnchors,canonicalStopName(lookupName)))return imtAnchors[canonicalStopName(lookupName)];
  const localityAnchors={
+ [canonicalStopName('Marinheiros')]:'Rua 20 de Junho / Igreja Marinheiros',
  // Published line 7 sequence: Vidigal de Baixo precedes Escola Básica and Vidigal de Cima.
  // The school is a locality reference for the timetable's generic Vidigal anchor, not an exact timed stop.
  [canonicalStopName('Vidigal')]:'Escola Básica do Vidigal',
