@@ -37,7 +37,7 @@ export function interpolatePublishedStops(data,published,{osmStops=[]}={}){
  for(const trip of data.trips){
   const original=(byTrip.get(trip.trip_id)||[]).sort((a,b)=>Number(a.stop_sequence)-Number(b.stop_sequence));
   const line=routeIndex.get(trip.route_id);
-  const route=trip.route_id.startsWith('mobilis-official-')?published.routes[line]:null;
+  const route=trip.route_id.startsWith('mobilis-official-')?published.routes[line==='23'?'3':line]:null;
   if(!route?.stops?.length||original.length<2){rebuilt.push(...original);continue;}
   // Identificar paragens-âncora por nome e ordem, sem assumir plataformas.
   const indices=[];let previous=-1;
