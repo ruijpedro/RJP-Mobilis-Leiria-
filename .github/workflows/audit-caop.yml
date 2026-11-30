@@ -1,0 +1,29 @@
+name: Motor 4 - CAOP Leiria
+on:
+  workflow_dispatch:
+  push:
+    branches: [motor-3-experimental]
+    paths: ['.github/workflows/audit-caop.yml']
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y gdal-bin
+      - name: Download official CAOP and inspect schema
+        run: |
+          mkdir -p review
+          curl --fail --location --retry 2 --max-time 600 --max-filesize 500000000 'https://geo2.dgterritorio.gov.pt/caop/CAOP_Continente_2025-gpkg.zip' -o /tmp/caop.zip
+          sha256sum /tmp/caop.zip > review/source.sha256
+          unzip -l /tmp/caop.zip | tee review/archive.txt
+          unzip -q /tmp/caop.zip -d /tmp/caop
+          find /tmp/caop -iname '*.gpkg' -print0 | while IFS= read -r -d '' file; do
+            ogrinfo -ro -al -so "$file"
+          done | tee review/schema.txt
+          test -s review/schema.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: caop-schema
+          path: review/
