@@ -19,9 +19,11 @@ export function findJourneyStopCoordinates(stop,osmStops=[],{approximateVehicle=
  if(approximateVehicle&&canonicalStopName(lookupName)===canonicalStopName('Av. Bernardo Pimenta (Terminal)'))return [39.750815,-8.810974];
  // IMT STePP Leiria, paragens, EPSG:3857 transformed to WGS84.
  // Mean of nearby platforms; locality estimates only, not verified timed boarding stops.
- const imtAnchors={'telheiro':[39.7100885,-8.799195],'cruz da areia':[39.726761,-8.8072025]};
+ const imtAnchors={'ponte da pedra':[39.7896005,-8.828997],'telheiro':[39.7100885,-8.799195],'cruz da areia':[39.726761,-8.8072025]};
  if(approximateVehicle&&Object.hasOwn(imtAnchors,canonicalStopName(lookupName)))return imtAnchors[canonicalStopName(lookupName)];
  const localityAnchors={
+ // PAROU published stop directory: Quinta do Bispo / Instituto Seg. Social.
+ [canonicalStopName('Quinta do Bispo')]:'Estrada Dos Marinheiros / Instituto Seg. Social',
  [canonicalStopName('Marinheiros')]:'Rua 20 de Junho / Igreja Marinheiros',
  // Published line 7 sequence: Vidigal de Baixo precedes Escola Básica and Vidigal de Cima.
  // The school is a locality reference for the timetable's generic Vidigal anchor, not an exact timed stop.
