@@ -1,8 +1,8 @@
 {
   "appId": "pt.rjp.mobilisleiria",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "minNativeVersion": "1.10.17",
-  "url": "https://github.com/ruijpedro/RJP-Mobilis-Leiria-/releases/download/ota-v1.13.0/rjp-mobilis-ota-v1.13.0.zip",
-  "checksum": "8cd10889ab5518a9a25943787cb6209b0675c2e1788e552baff57c09233be8b9",
-  "notes": "Atualiza\u00e7\u00e3o Web OTA RJP Mobilis 1.13.0"
+  "url": "https://github.com/ruijpedro/RJP-Mobilis-Leiria-/releases/download/ota-v1.14.0/rjp-mobilis-ota-v1.14.0.zip",
+  "checksum": "ae07aa062ef23fbecced9e04591e1555ea65e25e59f84645b6373e3f3e15976f",
+  "notes": "RJP Mobilis: otimiza\u00e7\u00e3o dos c\u00e1lculos de geometria, sem altera\u00e7\u00e3o dos hor\u00e1rios ou nova fonte GPS. 1.14.0"
 }
