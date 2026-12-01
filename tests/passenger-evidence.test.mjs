@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assessPassengerEvidence} from '../src/passengerEvidence.js';
+const now=1800000000000;
+const samples=()=>[0,15,30].map((t,i)=>({timestamp:now-30000+t*1000,kind:'onboard',consent:true,accuracy:10,routeDistance:15,lat:39.75+i*.0005,lon:-8.81,tripId:'6-test',sessionId:'test'}));
+test('coherent GPS is candidate only',()=>assert.deepEqual(assessPassengerEvidence(samples(),now),{status:'candidate',source:'passenger',tripId:'6-test',verified:false}));
+test('mock GPS rejected',()=>{const s=samples();s[1].mock=true;assert.equal(assessPassengerEvidence(s,now).status,'rejected')});
+test('sighting cannot become onboard GPS',()=>assert.equal(assessPassengerEvidence(samples().map(s=>({...s,kind:'sighting'})),now).status,'insufficient'));
+test('consent required',()=>assert.equal(assessPassengerEvidence(samples().map(s=>({...s,consent:false})),now).status,'insufficient'));
+test('stale samples ignored',()=>assert.equal(assessPassengerEvidence(samples(),now+180000).status,'insufficient'));
+test('implausible movement rejected',()=>{const s=samples();s[1].lat=40;assert.equal(assessPassengerEvidence(s,now).status,'rejected')});
+test('mixed trips ambiguous',()=>{const s=samples();s[1].tripId='26';assert.equal(assessPassengerEvidence(s,now).status,'ambiguous')});
