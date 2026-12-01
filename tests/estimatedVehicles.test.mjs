@@ -8,3 +8,25 @@ test('scheduled position and next stop',()=>{const v=estimatedVehicles(buildEsti
 test('inactive service and finished trip omitted',()=>{const i=buildEstimatedVehicleIndex(data);assert.equal(estimatedVehicles(i,data,new Date('2026-11-28T12:05:00Z')).length,0);assert.equal(estimatedVehicles(i,data,new Date('2026-11-27T12:10:00Z')).length,0);});
 test('missing coordinates omitted',()=>{const d={...data,stops:[data.stops[0],{stop_id:'b',stop_name:'B'}]};assert.equal(estimatedVehicles(buildEstimatedVehicleIndex(d),d,new Date('2026-11-27T12:05:00Z')).length,0);});
 test('unique OSM path follows bend; ambiguous paths rejected',()=>{const r={ref:'2',shape_segments:[[a,[39.742,-8.805],b]]};const p=matchVehiclePath(a,b,'2',[r]);assert.ok(p);assert.ok(pointOnVehiclePath(p,.5)[0]>39.741);assert.equal(matchVehiclePath(a,b,'2',[r,r]),null);});
+
+test('repeated trips share geometry without changing their identities or positions',()=>{
+ const d={...data,trips:[...data.trips,{...data.trips[0],trip_id:'t2'}],stopTimes:[...data.stopTimes,...data.stopTimes.map(s=>({...s,trip_id:'t2'}))]};
+ const route={ref:'2',shape_segments:[[a,[39.742,-8.805],b]]};
+ const index=buildEstimatedVehicleIndex(d,[],[route]);
+ assert.ok(index[0].rows[0].path);
+ assert.strictEqual(index[0].rows[0].path,index[1].rows[0].path);
+ const vehicles=estimatedVehicles(index,d,new Date('2026-11-27T12:05:00Z'));
+ assert.equal(vehicles.length,2);
+ assert.notEqual(vehicles[0].id,vehicles[1].id);
+ assert.equal(vehicles[0].lat,vehicles[1].lat);
+ assert.equal(vehicles[0].positionSource,'scheduled');
+});
+test('distinct GTFS shape IDs do not share different geometry',()=>{
+ const d={...data,trips:[{...data.trips[0],shape_id:'s1'},{...data.trips[0],trip_id:'t2',shape_id:'s2'}],stopTimes:[...data.stopTimes,...data.stopTimes.map(s=>({...s,trip_id:'t2'}))],shapes:[...[[a,[39.742,-8.805],b],[a,[39.738,-8.805],b]].flatMap((points,i)=>points.map((p,j)=>({shape_id:'s'+(i+1),shape_pt_sequence:j+1,shape_pt_lat:p[0],shape_pt_lon:p[1]})))]};
+ const index=buildEstimatedVehicleIndex(d);
+ assert.ok(index[0].rows[0].officialPath);
+ assert.ok(index[1].rows[0].officialPath);
+ assert.notStrictEqual(index[0].rows[0].path,index[1].rows[0].path);
+ const v=estimatedVehicles(index,d,new Date('2026-11-27T12:05:00Z'));
+ assert.ok(v[0].lat>v[1].lat);
+});
