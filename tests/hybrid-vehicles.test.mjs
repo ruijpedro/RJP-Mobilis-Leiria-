@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fuseVehicles} from '../src/hybridVehicles.js';
+const now=1800000000000;
+const v={id:'trip:day',line:'6',lat:39.75,lon:-8.81,estimated:true,positionSource:'scheduled'};
+const s={vehicleKey:v.id,line:'6',lat:39.76,lon:-8.82,timestamp:now-1000,source:'passenger',serverVerified:true,independentSessions:2};
+test('no evidence preserves estimate',()=>assert.deepEqual(fuseVehicles([v],[],now),[v]));
+test('single passenger cannot replace estimate',()=>assert.deepEqual(fuseVehicles([v],[{...s,independentSessions:1}],now),[v]));
+test('stale and unverified evidence ignored',()=>assert.deepEqual(fuseVehicles([v],[{...s,timestamp:now-91000},{...s,serverVerified:false}],now),[v]));
+test('official wins and no duplicate is added',()=>{const result=fuseVehicles([v],[s,{...s,source:'official',lat:39.77}],now);assert.equal(result.length,1);assert.equal(result[0].lat,39.77);assert.equal(result[0].positionSource,'official');assert.equal(result[0].etaEstimated,true)});
+test('corroborated passenger signal replaces only exact vehicle',()=>{const other={...v,id:'other'};const result=fuseVehicles([v,other],[s],now);assert.equal(result[0].positionSource,'passenger');assert.deepEqual(result[1],other)});
+test('wrong line ignored',()=>assert.deepEqual(fuseVehicles([v],[{...s,line:'26'}],now),[v]));
