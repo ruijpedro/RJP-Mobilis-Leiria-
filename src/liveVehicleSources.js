@@ -10,7 +10,7 @@ export function normalizeVehicleSignals(payload,source,now=Date.now()){
 }
 export function nextSourceDelay(status,failures=0,retryAfter=null,now=Date.now()){
  const base=status===429?120000:30000;
- const raw=retryAfter==null?NaN:Number(retryAfter);
+ const raw=retryAfter==null||String(retryAfter).trim()===''?NaN:Number(retryAfter);
  const seconds=Number.isFinite(raw)?raw*1000:Date.parse(retryAfter)-now;
  return Math.min(900000,Math.max(base*Math.pow(2,Math.min(3,failures)),Number.isFinite(seconds)?seconds:0));
 }
@@ -20,14 +20,14 @@ export function startVehicleSources(sources,onUpdate,{fetcher=globalThis.fetch,n
  const schedule=(s,delay)=>{if(!stopped)s.timer=setTimeout(()=>poll(s),delay)};
  async function poll(s){
   if(stopped)return;if(!visible()){s.signals=[];s.status='paused';emit();schedule(s,30000);return}
-  let delay=30000;const controller=new AbortController();s.controller=controller;const timeout=setTimeout(()=>controller.abort(),10000);
+  let delay=30000,httpStatus=0,retryAfter=null;const controller=new AbortController();s.controller=controller;const timeout=setTimeout(()=>controller.abort(),10000);
   try{
    const r=await fetcher(s.url,{signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error',headers:{Accept:'application/json'}});
-   if(!r.ok){s.failures++;delay=nextSourceDelay(r.status,s.failures-1,r.headers.get('Retry-After'),now());throw Error('http')}
+   if(!r.ok){httpStatus=r.status;retryAfter=r.headers?.get?.('Retry-After');throw Error('http')}
    const body=await r.text();if(body.length>1000000)throw Error('size');
    const p=JSON.parse(body);if(p?.schemaVersion!==1||!Array.isArray(p.vehicles)||p.vehicles.length>500)throw Error('schema');
    s.signals=normalizeVehicleSignals(p,s.source,now());s.status=s.signals.length?'available':'empty';s.failures=0;
-  }catch(e){if(s.status!=='unavailable'&&delay===30000)s.failures=Math.max(1,s.failures);s.signals=[];s.status='unavailable';delay=Math.max(delay,nextSourceDelay(0,s.failures));}
+  }catch(e){s.failures++;s.signals=[];s.status=httpStatus===429?'rate-limited':'unavailable';delay=nextSourceDelay(httpStatus,s.failures-1,retryAfter,now());}
   finally{clearTimeout(timeout);if(!stopped){emit();schedule(s,delay)}}
  }
  for(const s of states)poll(s);emit();
