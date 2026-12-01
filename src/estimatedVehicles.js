@@ -1,5 +1,6 @@
 import {matchVehiclePath,pointOnVehiclePath} from './vehicleGeometry.js';
 import {activeService,seconds} from './gtfs.js';
+import {serviceDateKey} from './scheduledAlerts.js';
 import {findJourneyStopCoordinates} from './mapJourney.js';
 
 // Scheduled estimates only; never GPS. No external API.
@@ -60,7 +61,7 @@ export function estimatedVehicles(index,data,now=new Date(),diagnostic=null){
     const ratio=gap?Math.max(0,Math.min(1,(t-start.departure)/(end.arrival-start.departure))):f;
     const bridge=gap?start.bridgePaths?.[right]:null;
     const point=pointOnVehiclePath(gap?bridge:a.path,ratio)||[start.point[0]+ratio*(end.point[0]-start.point[0]),start.point[1]+ratio*(end.point[1]-start.point[1])];
-    result.push({id:trip.trip_id+':'+serviceDay.toDateString(),tripId:trip.trip_id,
+    result.push({id:trip.trip_id+':'+serviceDay.toDateString(),tripId:trip.trip_id,serviceDate:serviceDateKey(serviceDay),directionId:trip.direction_id==null||trip.direction_id===''?null:String(trip.direction_id),
      line:route?.route_short_name||'?',routeId:trip.route_id,headsign:trip.trip_headsign||route?.route_long_name||'',
      lat:point[0],lon:point[1],
      nextStop:b.name,nextArrival:b.arrival_time,etaMinutes:Math.ceil((b.arrival-t)/60),
