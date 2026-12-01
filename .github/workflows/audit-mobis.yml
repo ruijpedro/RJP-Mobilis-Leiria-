@@ -9,14 +9,14 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: |
           npm install --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Inspecionar portal publico
         run: |
           mkdir -p mobis-audit
@@ -26,19 +26,19 @@ jobs:
           (async()=>{
             const browser=await chromium.launch();
             const page=await browser.newPage({locale:'pt-PT'});
-            const report={portal:'https://portal.leiria.urbanplatform.city/',requests:[]};
+            const report={portal:'https://portal.leiria.urbanplatform.city/',requests:[],navigation:[],pageErrors:[]};
             const pending=[];
             page.on('response',res=>{
               const req=res.request();
-              if(!['xhr','fetch'].includes(req.resourceType())||req.method()!=='GET')return;
+              if(!['xhr','fetch'].includes(req.resourceType()))return;
               pending.push((async()=>{
                 const headers=await req.allHeaders();
-                if(headers.authorization||headers['x-api-key']||headers.cookie)return;
+                const authenticated=Boolean(headers.authorization||headers['x-api-key']||headers.cookie);
                 const u=new URL(res.url());
                 const url=u.origin+u.pathname.split('/').map(s=>s.length>64?'[redacted]':s).join('/');
                 const type=res.headers()['content-type']||'';
-                const item={url,status:res.status(),type};
-                if(res.ok()&&type.includes('json')&&Number(res.headers()['content-length']||0)<=2000000){
+                const item={url,status:res.status(),type,method:req.method(),authenticated};
+                if(!authenticated&&req.method()==='GET'&&res.ok()&&type.includes('json')&&Number(res.headers()['content-length']||0)<=2000000){
                   try{
                     const bytes=await res.body();
                     if(bytes.length<=2000000){
@@ -51,16 +51,23 @@ jobs:
               })().catch(()=>{}));
             });
             try{
+              page.on('pageerror',e=>report.pageErrors.push(e.name));
               const response=await page.goto(report.portal,{waitUntil:'domcontentloaded',timeout:45000});
               report.status=response?.status();
               await page.waitForTimeout(10000);
               report.title=await page.title();
-              const link=page.getByRole('link',{name:/mobilis|autocarros|transportes públicos/i}).first();
-              if(await link.isVisible().catch(()=>false)){
-                await link.click({timeout:5000}).catch(()=>{});
-                await page.waitForTimeout(8000);
+              report.navigation=await page.locator('a,button,[role="tab"],[role="menuitem"]').evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>({tag:e.tagName,role:e.getAttribute('role'),label:(e.getAttribute('aria-label')||e.innerText||e.getAttribute('title')||'').trim().slice(0,120)})).filter(e=>e.label).slice(0,80));
+              for(const role of ['link','tab','button','menuitem']){
+                const link=page.getByRole(role,{name:/^(mobilis|autocarros|transportes públicos|transportes|mobilidade|public transport|buses)$/i}).first();
+                if(await link.isVisible().catch(()=>false)){
+                  await link.click({timeout:5000}).catch(()=>{});
+                  await page.waitForTimeout(8000);
+                  report.clicked=role;
+                  break;
+                }
               }
               await Promise.allSettled(pending);
+              report.requests=[...new Map(report.requests.map(x=>[x.method+' '+x.url+' '+x.status,x])).values()];
             }catch(e){report.error=e.name;}
             finally{
               await browser.close();
