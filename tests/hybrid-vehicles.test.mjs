@@ -10,3 +10,6 @@ test('stale and unverified evidence ignored',()=>assert.deepEqual(fuseVehicles([
 test('official wins and no duplicate is added',()=>{const result=fuseVehicles([v],[s,{...s,source:'official',lat:39.77}],now);assert.equal(result.length,1);assert.equal(result[0].lat,39.77);assert.equal(result[0].positionSource,'official');assert.equal(result[0].etaEstimated,true)});
 test('corroborated passenger signal replaces only exact vehicle',()=>{const other={...v,id:'other'};const result=fuseVehicles([v,other],[s],now);assert.equal(result[0].positionSource,'passenger');assert.deepEqual(result[1],other)});
 test('wrong line ignored',()=>assert.deepEqual(fuseVehicles([v],[{...s,line:'26'}],now),[v]));
+
+test('wrong line cannot override a valid signal for the same vehicle',()=>{const result=fuseVehicles([v],[s,{...s,source:'official',line:'26'}],now);assert.equal(result[0].positionSource,'passenger')});
+test('unmatched trip never creates a new marker',()=>assert.deepEqual(fuseVehicles([v],[{...s,vehicleKey:'unmatched',source:'official'}],now),[v]));
