@@ -4,9 +4,11 @@ export function configuredVehicleSources(env={}){
   try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)return [];return [{source,url:u.href}]}catch{return []}
  });
 }
+const optionalId=(x,max=250)=>x==null||(typeof x==='string'&&x.length>0&&x.length<=max);
+const optionalDate=x=>x==null||(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x));
 export function normalizeVehicleSignals(payload,source,now=Date.now()){
  if(!['official','passenger'].includes(source)||payload?.schemaVersion!==1||!Array.isArray(payload.vehicles)||payload.vehicles.length>500)return [];
- return payload.vehicles.filter(s=>s&&s.source===source&&s.serverVerified===true&&typeof s.vehicleKey==='string'&&s.vehicleKey.length>0&&s.vehicleKey.length<=250&&typeof s.line==='string'&&s.line.length>0&&s.line.length<=10&&Number.isFinite(s.timestamp)&&s.timestamp<=now&&now-s.timestamp<=90000&&Number.isFinite(s.lat)&&s.lat>=39&&s.lat<=41&&Number.isFinite(s.lon)&&s.lon>=-9.5&&s.lon<=-7.5&&(source!=='passenger'||Number.isInteger(s.independentSessions)&&s.independentSessions>=2)).map(s=>({vehicleKey:s.vehicleKey,line:s.line,lat:s.lat,lon:s.lon,timestamp:s.timestamp,source,serverVerified:true,independentSessions:s.independentSessions}));
+ return payload.vehicles.filter(s=>s&&s.source===source&&s.serverVerified===true&&optionalId(s.vehicleKey)&&optionalId(s.tripId)&&optionalDate(s.serviceDate)&&optionalId(s.routeId)&&optionalId(s.directionId,10)&&optionalId(s.vehicleId)&&(s.vehicleKey||(s.tripId&&s.serviceDate))&&typeof s.line==='string'&&s.line.length>0&&s.line.length<=10&&Number.isFinite(s.timestamp)&&s.timestamp<=now&&now-s.timestamp<=90000&&Number.isFinite(s.lat)&&s.lat>=39&&s.lat<=41&&Number.isFinite(s.lon)&&s.lon>=-9.5&&s.lon<=-7.5&&(source!=='passenger'||Number.isInteger(s.independentSessions)&&s.independentSessions>=2)).map(s=>({vehicleKey:s.vehicleKey,tripId:s.tripId,serviceDate:s.serviceDate,routeId:s.routeId,directionId:s.directionId,vehicleId:s.vehicleId,line:s.line,lat:s.lat,lon:s.lon,timestamp:s.timestamp,source,serverVerified:true,independentSessions:s.independentSessions}));
 }
 export function nextSourceDelay(status,failures=0,retryAfter=null,now=Date.now()){
  const base=status===429?120000:30000;
