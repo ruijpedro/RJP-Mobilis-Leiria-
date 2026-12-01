@@ -30,3 +30,5 @@ test('distinct GTFS shape IDs do not share different geometry',()=>{
  const v=estimatedVehicles(index,d,new Date('2026-11-27T12:05:00Z'));
  assert.ok(v[0].lat>v[1].lat);
 });
+
+test('scheduled vehicle includes ISO Lisbon service date',()=>{const v=estimatedVehicles(buildEstimatedVehicleIndex(data),data,new Date('2026-11-27T12:05:00Z'));assert.equal(v[0].serviceDate,'2026-11-27');assert.equal(v[0].tripId,'t')});
