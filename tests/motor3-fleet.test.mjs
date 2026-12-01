@@ -22,15 +22,19 @@ test('fleet coverage by line and service day',()=>{
  }
  const targetLines=['1','2','3','4','5','6','7','8','9','23','26'];
  const gaps=[];
- for(const date of ['2026-11-27','2026-11-28','2026-11-29']){
+ const byDate=new Map();
+ for(const date of ['2026-11-27','2026-11-28','2026-11-29','2026-12-01','2026-12-02','2026-12-08']){
  const stats=Array.from({length:targetLines.length},()=>({scheduled:0,mapped:0,peak:0}));
  for(let minute=0;minute<1440;minute+=1){
  const d={},now=new Date(date+'T'+String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')+':00Z');
  estimatedVehicles(index,data,now,d);
  for(let i=0;i<targetLines.length;i++){const x=d[targetLines[i]]||{};stats[i].scheduled+=x.scheduled||0;stats[i].mapped+=x.mapped||0;stats[i].peak=Math.max(stats[i].peak,x.mapped||0);}
  }
+ byDate.set(date,stats);
  console.log(date,JSON.stringify(stats.map((s,i)=>({line:targetLines[i],...s}))));
  for(let i=0;i<targetLines.length;i++)if(stats[i].mapped!==stats[i].scheduled||(date==='2026-11-27'&&!stats[i].scheduled))gaps.push({date,line:targetLines[i],...stats[i]});
  }
+ for(const holiday of ['2026-12-01','2026-12-08'])assert.deepEqual(byDate.get(holiday),byDate.get('2026-11-29'),'Holiday fleet must match Sunday service');
+ assert.deepEqual(byDate.get('2026-12-02'),byDate.get('2026-11-27'),'Wednesday fleet must match Friday service');
  if(process.env.REQUIRE_FULL_FLEET==='1')assert.deepEqual(gaps,[],'Incomplete scheduled fleet coverage');
 });
