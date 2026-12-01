@@ -6,6 +6,7 @@ import {buildStopLineIndex,stopLineAssociation} from './stopLineAssociations.js'
 import {nearbyIdentifiedStops} from './nearbyIdentifiedStops.js';
 import {auditMappedStopCoverage} from './mappedStopCoverage.js';
 import {filterMappedStops} from './mapStopFilters.js';
+import {fuseVehicles} from './hybridVehicles.js';
 import {assessPassengerEvidence} from './passengerEvidence.js';
 import {currentLocation} from './location.js';
 import {crowdConfigured,crowdAvailable,submitObservedPassage} from './firebaseCrowd.js';
@@ -83,7 +84,9 @@ export default function StopMap({data,date,onPick,onPlan,geo,onLocate,journey=nu
   const selectedRef=osmRoutes.find(r=>String(r.osm_id)===String(osmLine))?.ref;
   function tick(){
    const diagnostic={};
-   const allVehicles=estimatedVehicles(vehicleIndex,data,new Date(),diagnostic);setOnboardVehicles(allVehicles);
+   const now=new Date();
+   // No trusted live feed configured yet. Keep estimates until a server feed is available.
+   const allVehicles=fuseVehicles(estimatedVehicles(vehicleIndex,data,now,diagnostic),[],now.getTime());setOnboardVehicles(allVehicles);
    const vehicles=allVehicles.filter(v=>busLines===null||busLines.includes(String(v.line)));
    const live=new Set(vehicles.map(v=>v.id));
    for(const [id,pin] of pins)if(!live.has(id)){layer.removeLayer(pin);pins.delete(id);}
