@@ -1,0 +1,78 @@
+name: Auditoria publica MOBIS
+on:
+  push:
+    branches: [audit/mobis-api-discovery]
+    paths: ['.github/workflows/audit-mobis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Inspecionar portal publico
+        run: |
+          mkdir -p mobis-audit
+          cat > audit.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          (async()=>{
+            const browser=await chromium.launch();
+            const page=await browser.newPage({locale:'pt-PT'});
+            const report={portal:'https://portal.leiria.urbanplatform.city/',requests:[]};
+            const pending=[];
+            page.on('response',res=>{
+              const req=res.request();
+              if(!['xhr','fetch'].includes(req.resourceType())||req.method()!=='GET')return;
+              pending.push((async()=>{
+                const headers=await req.allHeaders();
+                if(headers.authorization||headers['x-api-key']||headers.cookie)return;
+                const u=new URL(res.url());
+                const url=u.origin+u.pathname.split('/').map(s=>s.length>64?'[redacted]':s).join('/');
+                const type=res.headers()['content-type']||'';
+                const item={url,status:res.status(),type};
+                if(res.ok()&&type.includes('json')&&Number(res.headers()['content-length']||0)<=2000000){
+                  try{
+                    const bytes=await res.body();
+                    if(bytes.length<=2000000){
+                      const data=JSON.parse(bytes);
+                      item.shape=Array.isArray(data)?{count:data.length,keys:Object.keys(data[0]||{}).slice(0,40)}:{keys:Object.keys(data||{}).slice(0,40)};
+                    }
+                  }catch{}
+                }
+                report.requests.push(item);
+              })().catch(()=>{}));
+            });
+            try{
+              const response=await page.goto(report.portal,{waitUntil:'domcontentloaded',timeout:45000});
+              report.status=response?.status();
+              await page.waitForTimeout(10000);
+              report.title=await page.title();
+              const link=page.getByRole('link',{name:/mobilis|autocarros|transportes públicos/i}).first();
+              if(await link.isVisible().catch(()=>false)){
+                await link.click({timeout:5000}).catch(()=>{});
+                await page.waitForTimeout(8000);
+              }
+              await Promise.allSettled(pending);
+            }catch(e){report.error=e.name;}
+            finally{
+              await browser.close();
+              fs.writeFileSync('mobis-audit/report.json',JSON.stringify(report,null,2));
+              console.log(JSON.stringify(report,null,2));
+            }
+          })().catch(e=>{console.error(e.name);process.exitCode=1;});
+          JS
+          node audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobis-public-audit
+          path: mobis-audit/
+          retention-days: 7
