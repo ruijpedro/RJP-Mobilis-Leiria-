@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {passengerAgreement} from '../functions/passengerConsensus.js';
+const now=1800000000000;
+const a={vehicleKey:'trip:day',accountKey:'a',lat:39.75,lon:-8.81,accuracy:10,receivedAt:now};
+const b={...a,accountKey:'b',lat:39.7501};
+test('two accounts agree but do not prove vehicle identity',()=>assert.deepEqual(passengerAgreement([a,b],a.vehicleKey,now),{status:'agreement',independentAccounts:2,verified:false}));
+test('duplicate account is not independent',()=>assert.equal(passengerAgreement([a,{...b,accountKey:'a'}],a.vehicleKey,now).status,'insufficient'));
+test('distant samples conflict',()=>assert.equal(passengerAgreement([a,{...b,lat:39.76}],a.vehicleKey,now).status,'conflict'));
+test('stale or different trips excluded',()=>{for(const patch of [{receivedAt:now-31000},{vehicleKey:'other'},{accuracy:30}])assert.equal(passengerAgreement([a,{...b,...patch}],a.vehicleKey,now).status,'insufficient')});
+test('samples too far apart in time conflict',()=>assert.equal(passengerAgreement([a,{...b,receivedAt:now-16000}],a.vehicleKey,now).status,'conflict'));
