@@ -263,7 +263,7 @@ if(showAllRoutes){const bounds=[];const coveredRefs=new Set();for(const route of
  const onboardTrip=onboard?.tripId;
  const onboardPaths=useMemo(()=>vehicleIndex.find(t=>t.trip.trip_id===onboardTrip)?.rows.flatMap(r=>r.path?[r.path]:[])||[],[vehicleIndex,onboardTrip]);
  useEffect(()=>{
-  if(!onboardId||gpsConsent!==onboardId||!onboardTrip)return;
+  if(!onboardId||gpsConsent!==onboardId||!onboardTrip||!map.current)return;
   let cancelled=false,busy=false;const samples=[];const localLayer=L.layerGroup().addTo(map.current);const sessionId=crypto.randomUUID?.()||String(Date.now());
   const collect=async()=>{
    if(cancelled||busy||document.visibilityState!=='visible')return;
@@ -288,7 +288,7 @@ if(showAllRoutes){const bounds=[];const coveredRefs=new Set();for(const route of
     setGpsEvidence(!onboardPaths.length?'Sem traçado cartografado compatível.':evidence.status==='candidate'?'GPS local coerente com o percurso · não confirma o autocarro.':evidence.status==='stationary'?'À espera de movimento suficiente.':evidence.status==='rejected'?'Sinal GPS incoerente.':evidence.status==='ambiguous'?'Sinal ou viagem ambígua.':'A validar precisão e continuidade do GPS.');
    }catch(e){if(!cancelled){localLayer.clearLayers();setGpsEvidence('GPS indisponível ou recusado.');setGpsConsent('');}}finally{busy=false;}
   };
-  const expire=()=>{if(document.visibilityState!=='visible'||!localPassengerPosition(samples,Date.now()))localLayer.clearLayers();};
+  const expire=()=>{if(document.visibilityState!=='visible'||!localPassengerPosition(samples,Date.now())){if(localLayer.getLayers().length){localLayer.clearLayers();setGpsEvidence('A aguardar nova medição GPS válida.');}}};
   collect();const timer=setInterval(collect,15000),expiry=setInterval(expire,2000);
   document.addEventListener('visibilitychange',expire);
   return ()=>{cancelled=true;clearInterval(timer);clearInterval(expiry);document.removeEventListener('visibilitychange',expire);localLayer.remove();samples.length=0;};
