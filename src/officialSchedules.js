@@ -58,6 +58,12 @@ export function sharedOfficialStopIds(services){
  }
  return canonical;
 }
+export function portuguesePublicHolidays(year){
+ const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
+ const easter=Date.UTC(year,Math.floor(n/31)-1,n%31+1);
+ const movable=[-2,0,60].map(offset=>new Date(easter+offset*86400000).toISOString().slice(0,10).replace(/-/g,''));
+ return [...['0101','0425','0501','0610','0815','1005','1101','1201','1208','1225'].map(md=>String(year)+md),...movable].sort();
+}
 export function officialSchedulesToGTFS(payload){
  const services=validateOfficialSchedule(payload).map(s=>({...s,line:String(s.line)==='3'&&s.direction.startsWith('Telheiro →')?'23':String(s.line)==='6'&&s.direction.startsWith('Parceiros (Azoia) →')?'26':s.line}));
  const shared=sharedOfficialStopIds(services);
@@ -75,10 +81,9 @@ export function officialSchedulesToGTFS(payload){
    const tripId='official-trip-'+index;
    const weekly=Object.fromEntries(order.map((day,i)=>[day,String(dayMask[service.days][i])]));
    calendar.push({service_id:serviceId,start_date:service.validFrom,end_date:service.validUntil,...weekly});
-   // National fixed public holidays: Sunday service for Mobilis official schedules only.
+   // National public holidays: Sunday service for Mobilis official schedules only.
    for(let year=Number(service.validFrom.slice(0,4));year<=Number(service.validUntil.slice(0,4));year++){
-     for(const md of ['0101','0425','0501','0610','0815','1005','1101','1201','1208','1225']){
-       const date=String(year)+md;
+     for(const date of portuguesePublicHolidays(year)){
        if(date>=service.validFrom&&date<=service.validUntil)calendarDates.push({service_id:serviceId,date,exception_type:['sunday','daily'].includes(service.days)?'1':'2'});
      }
    }
