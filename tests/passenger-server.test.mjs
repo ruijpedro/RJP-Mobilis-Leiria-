@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validatePassengerSample} from '../functions/passengerValidation.js';
+const now=1800000000000;
+const trip={vehicleKey:'trip:day',line:'6',startAt:now-60000,endAt:now+60000,paths:[[[39.75,-8.81],[39.76,-8.81]]]};
+const sample={vehicleKey:trip.vehicleKey,latitude:39.755,longitude:-8.81,accuracy:10,timestamp:now,consent:true};
+test('valid sample is still unverified',()=>assert.equal(validatePassengerSample(sample,trip,now).verified,false));
+test('client claims cannot override route distance',()=>assert.equal(validatePassengerSample({...sample,longitude:-8.82,routeDistance:0,verified:true},trip,now),null));
+test('missing consent or trusted route rejected',()=>{assert.equal(validatePassengerSample({...sample,consent:false},trip,now),null);assert.equal(validatePassengerSample(sample,{...trip,paths:[]},now),null)});
+test('stale, inaccurate or wrong trip rejected',()=>{for(const patch of [{timestamp:now-31000},{accuracy:26},{vehicleKey:'other'}])assert.equal(validatePassengerSample({...sample,...patch},trip,now),null)});
+test('inactive trip rejected',()=>assert.equal(validatePassengerSample(sample,{...trip,endAt:now-1},now),null));
