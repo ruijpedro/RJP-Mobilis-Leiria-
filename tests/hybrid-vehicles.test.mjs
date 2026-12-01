@@ -13,3 +13,11 @@ test('wrong line ignored',()=>assert.deepEqual(fuseVehicles([v],[{...s,line:'26'
 
 test('wrong line cannot override a valid signal for the same vehicle',()=>{const result=fuseVehicles([v],[s,{...s,source:'official',line:'26'}],now);assert.equal(result[0].positionSource,'passenger')});
 test('unmatched trip never creates a new marker',()=>assert.deepEqual(fuseVehicles([v],[{...s,vehicleKey:'unmatched',source:'official'}],now),[v]));
+
+const identified={...v,tripId:'t6',serviceDate:'2026-12-01',routeId:'r6',directionId:'0'};
+const official={...s,source:'official',vehicleId:'bus-12'};
+test('structured trip and service day match without legacy key',()=>{const {vehicleKey,...signal}=official;const out=fuseVehicles([identified],[{...signal,tripId:'t6',serviceDate:'2026-12-01',routeId:'r6',directionId:'0'}],now);assert.equal(out[0].observedVehicleId,'bus-12')});
+test('wrong service day or direction cannot overwrite schedule',()=>{for(const fields of [{serviceDate:'2026-12-02'},{directionId:'1'},{routeId:'r9'},{tripId:'wrong'}])assert.deepEqual(fuseVehicles([identified],[{...official,...fields}],now),[identified])});
+test('one physical bus cannot claim two trips at once',()=>{const other={...identified,id:'other',tripId:'t7'};assert.deepEqual(fuseVehicles([identified,other],[official,{...official,vehicleKey:'other'}],now),[identified,other])});
+test('physical vehicle identity conflict preserves estimate',()=>assert.deepEqual(fuseVehicles([identified],[official,{...official,vehicleId:'bus-13'}],now),[identified]));
+test('trip-only signal cannot be matched without service day',()=>{const {vehicleKey,...signal}=official;assert.deepEqual(fuseVehicles([identified],[{...signal,tripId:'t6'}],now),[identified])});
