@@ -1,0 +1,95 @@
+name: Validar candidata OTA RJP Mobilis 1.15.0
+on:
+  push:
+    branches: [release/ota-1.15.0-candidate]
+    paths: ['.github/workflows/validate-ota-1.15.0.yml', 'src/**', 'tests/**', 'package.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rjp-mobilis-ota-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar APK base e versão
+        env:
+          OTA_VERSION: 1.15.0
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/ota/manifest.json?ref=main" --jq .content | base64 --decode > /tmp/production-ota.json
+          python3 -c 'import json; assert json.load(open("/tmp/production-ota.json"))["version"] == "1.14.0", "Production version changed; publication stopped"'
+          gh release view v1.10.17 >/dev/null || { echo '::error::Publica primeiro a APK base assinada v1.10.17'; exit 1; }
+          if gh release view "ota-v${OTA_VERSION}" >/dev/null 2>&1; then
+            echo '::error::Esta versão OTA já existe'
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json,os,re,subprocess
+          v=os.environ['OTA_VERSION']
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',v),'Versão inválida'
+          current=json.load(open('ota/manifest.json'))
+          def parts(x):return tuple(map(int,x.split('.')))
+          assert parts(v)>parts(current['version']),'OTA não pode retroceder a versão'
+          assert parts(v)>parts('1.10.17'),'Versão OTA deve superar a APK base'
+          package=json.load(open('package.json'))
+          assert package['version']==v,'package.json deve ter a versão exata de OTA'
+          base=json.loads(subprocess.check_output(['git','show','v1.10.17:package.json'],text=True))
+          assert package['dependencies']==base['dependencies'],'Alteração de dependências exige nova APK'
+          changed=subprocess.check_output(['git','diff','--name-only','v1.10.17','HEAD'],text=True).splitlines()
+          forbidden=[p for p in changed if p.startswith(('android/','ios/','signing/')) or p=='capacitor.config.json']
+          assert not forbidden,'Alterações nativas requerem APK assinada: '+str(forbidden)
+          print('Pacote Web compatível com a APK base.')
+          PY
+      - name: Instalar e validar dados
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          node scripts/audit_network.mjs
+          python scripts/verify_osm_data.py
+          python -m pip install --disable-pip-version-check Pillow
+          python scripts/generate_web_icons.py
+          npm run build
+          python scripts/verify_web_icons.py
+      - name: Empacotar e calcular checksum SHA-256
+        env:
+          OTA_VERSION: 1.15.0
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,zipfile,hashlib,json
+          version=os.environ['OTA_VERSION']
+          zipfile_path=Path(f'rjp-mobilis-ota-v{version}.zip')
+          with zipfile.ZipFile(zipfile_path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+            for f in sorted(Path('dist').rglob('*')):
+              if f.is_file():z.write(f,f.relative_to('dist'))
+          with zipfile.ZipFile(zipfile_path) as z:
+            assert 'index.html' in z.namelist(),'ZIP não tem index.html na raiz'
+          digest=hashlib.sha256(zipfile_path.read_bytes()).hexdigest()
+          manifest={
+            'appId':'pt.rjp.mobilisleiria','version':version,'minNativeVersion':'1.10.17',
+            'url':f'https://github.com/ruijpedro/RJP-Mobilis-Leiria-/releases/download/ota-v{version}/rjp-mobilis-ota-v{version}.zip',
+            'checksum':digest,'notes':'RJP Mobilis: GPS local a bordo com validação de precisão, movimento e validade temporal. '+version
+          }
+          Path('ota-manifest-pending.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          Path('ota-sha256.txt').write_text(digest+'  '+str(zipfile_path)+'\n')
+          print('SHA-256:',digest)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RJP-Mobilis-OTA-candidate-1.15.0
+          path: |
+            rjp-mobilis-ota-v1.15.0.zip
+            ota-manifest-pending.json
+            ota-sha256.txt
+          if-no-files-found: error
