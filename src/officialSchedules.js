@@ -61,7 +61,7 @@ export function sharedOfficialStopIds(services){
 export function officialSchedulesToGTFS(payload){
  const services=validateOfficialSchedule(payload).map(s=>({...s,line:String(s.line)==='3'&&s.direction.startsWith('Telheiro →')?'23':String(s.line)==='6'&&s.direction.startsWith('Parceiros (Azoia) →')?'26':s.line}));
  const shared=sharedOfficialStopIds(services);
- const routes=[],stops=[],trips=[],stopTimes=[],calendar=[];
+ const routes=[],stops=[],trips=[],stopTimes=[],calendar=[],calendarDates=[];
  const routeSeen=new Set(),stopSeen=new Set();
  const dayMask={
   weekdays:[1,1,1,1,1,0,0],saturday:[0,0,0,0,0,1,0],
@@ -75,6 +75,13 @@ export function officialSchedulesToGTFS(payload){
    const tripId='official-trip-'+index;
    const weekly=Object.fromEntries(order.map((day,i)=>[day,String(dayMask[service.days][i])]));
    calendar.push({service_id:serviceId,start_date:service.validFrom,end_date:service.validUntil,...weekly});
+   // National fixed public holidays: Sunday service for Mobilis official schedules only.
+   for(let year=Number(service.validFrom.slice(0,4));year<=Number(service.validUntil.slice(0,4));year++){
+     for(const md of ['0101','0425','0501','0610','0815','1005','1101','1201','1208','1225']){
+       const date=String(year)+md;
+       if(date>=service.validFrom&&date<=service.validUntil)calendarDates.push({service_id:serviceId,date,exception_type:['sunday','daily'].includes(service.days)?'1':'2'});
+     }
+   }
    trips.push({trip_id:tripId,route_id:routeId,service_id:serviceId,trip_headsign:service.direction,sourceUrl:service.source});
    service.stops.forEach((stop,i)=>{
      const sharedId=shared.get(stop.stopId)||stop.stopId;
@@ -85,7 +92,7 @@ export function officialSchedulesToGTFS(payload){
      stopTimes.push({trip_id:tripId,stop_id:sharedId,stop_sequence:String(i+1),arrival_time:cleanTime(stop.time),departure_time:cleanTime(stop.time)});
    });
  }
- return {stops,routes,trips,stopTimes,calendar,calendarDates:[],source:'Horários oficiais Mobilis (validados)',updatedAt:new Date().toISOString(),officialScheduleSources:[...new Set(services.map(s=>s.source))]};
+ return {stops,routes,trips,stopTimes,calendar,calendarDates,source:'Horários oficiais Mobilis (validados)',updatedAt:new Date().toISOString(),officialScheduleSources:[...new Set(services.map(s=>s.source))]};
 }
 export function mergeOfficialGTFS(base,official){
  if(!official?.trips?.length)return base;
