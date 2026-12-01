@@ -13,14 +13,14 @@ export async function currentLocation() {
       timeout: 20000,
       maximumAge: 0
     });
-    return { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: pos.coords.accuracy };
+    return { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: pos.coords.accuracy, timestamp: pos.timestamp };
   }
   if (!navigator.geolocation) {
     throw new Error('GPS indisponível. No navegador, utiliza HTTPS.');
   }
   return await new Promise((resolve,reject)=>{
     navigator.geolocation.getCurrentPosition(
-      pos=>resolve({lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy}),
+      pos=>resolve({lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy,timestamp:pos.timestamp}),
       err=>reject(new Error(err.code===1?'Localização recusada. Altera as permissões do navegador.':'Não foi possível obter GPS. Confirma que a localização está ativa.')),
       {enableHighAccuracy:true,timeout:20000,maximumAge:0}
     );
