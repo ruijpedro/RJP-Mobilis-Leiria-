@@ -35,6 +35,12 @@ test('fleet coverage by line and service day',()=>{
  for(let i=0;i<targetLines.length;i++)if(stats[i].mapped!==stats[i].scheduled||(date==='2026-11-27'&&!stats[i].scheduled))gaps.push({date,line:targetLines[i],...stats[i]});
  }
  for(const holiday of ['2026-12-01','2026-12-08'])assert.deepEqual(byDate.get(holiday),byDate.get('2026-11-29'),'Holiday fleet must match Sunday service');
- assert.deepEqual(byDate.get('2026-12-02'),byDate.get('2026-11-27'),'Wednesday fleet must match Friday service');
+ // Wednesday follows a holiday; Friday follows a weekday. Overnight trips
+ // may differ, so compare daytime service separately rather than whole civil days.
+ for(let minute=180;minute<1440;minute++){
+  const time=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
+  const counts=date=>{const d={};estimatedVehicles(index,data,new Date(date+'T'+time+':00Z'),d);return d;};
+  assert.deepEqual(counts('2026-12-02'),counts('2026-11-27'),'Weekday daytime fleet '+time);
+ }
  if(process.env.REQUIRE_FULL_FLEET==='1')assert.deepEqual(gaps,[],'Incomplete scheduled fleet coverage');
 });
