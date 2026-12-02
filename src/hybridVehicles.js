@@ -1,3 +1,4 @@
+import {predictArrival} from './arrivalPrediction.js';
 // Match only a specific trip and service day, never a line alone.
 function validSignal(s,now){
  return s&&Number.isFinite(s.timestamp)&&s.timestamp<=now&&now-s.timestamp<=90000&&Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&s.lat>=39&&s.lat<=41&&s.lon>=-9.5&&s.lon<=-7.5;
@@ -37,6 +38,6 @@ export function fuseVehicles(scheduled,signals,now=Date.now()){
   // Conflicting physical IDs at the same instant are not resolved by guessing.
   if(best.physicalKey&&list.some(x=>x.rank===best.rank&&x.signal.timestamp===best.signal.timestamp&&x.physicalKey&&x.physicalKey!==best.physicalKey))return v;
   const s=best.signal;
-  return {...v,lat:s.lat,lon:s.lon,positionSource:s.source,positionTimestamp:s.timestamp,estimated:false,etaEstimated:true,...(best.physicalKey?{observedVehicleId:s.vehicleId}:{})};
+  return predictArrival({...v,lat:s.lat,lon:s.lon,positionSource:s.source,positionTimestamp:s.timestamp,estimated:false,etaEstimated:true,...(best.physicalKey?{observedVehicleId:s.vehicleId}:{})},s,now);
  });
 }
