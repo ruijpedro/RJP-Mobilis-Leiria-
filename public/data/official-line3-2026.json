@@ -1,7 +1,48 @@
 {
   "schemaVersion": 1,
-  "note": "Amostra de colunas de dias úteis e circulações completas de sábado e domingo dos dois sentidos da tabela oficial da linha 3 (vigente desde setembro 2026). Outras colunas e serviços parciais ainda por digitalizar. Não extrapolar para paragens sem hora publicada.",
+  "note": "Colunas integrais dos dois sentidos da tabela oficial da linha 3 (vigente desde setembro de 2026), incluindo circulações parciais e horários publicados. Validade mantida até 31/12/2026, sem extrapolar além desse período. A referência 06:55 no sentido Ponte da Pedra → Telheiro foi preservada da transcrição já validada; a extração textual do PDF omitia essa célula. Não extrapolar horários oficiais para paragens sem hora publicada.",
   "services": [
+    {
+      "id": "l3-out-weekdays-full-0",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "06:35"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "06:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "06:43"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "06:48"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "06:55"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "07:09"
+        }
+      ]
+    },
     {
       "id": "l3-out-weekdays-0",
       "line": "3",
@@ -223,6 +264,709 @@
           "stopId": "mobilis:l3:ponte-pedra",
           "stopName": "Ponte da Pedra",
           "time": "10:09"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-5",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "09:35"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "09:45"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "09:55"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "10:05"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "10:08"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "10:13"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "10:18"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "10:25"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "10:39"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-6",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "10:30"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "10:40"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "10:50"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "11:00"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "11:03"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "11:08"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "11:13"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "11:20"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "11:34"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-7",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "11:35"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "11:45"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "11:55"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "12:05"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "12:08"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "12:13"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "12:18"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "12:25"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "12:39"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-8",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "12:35"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "12:45"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "12:55"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "13:05"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "13:08"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "13:13"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "13:18"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "13:25"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "13:39"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-9",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "13:20"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "13:30"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "13:40"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "13:50"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "13:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "13:58"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "14:03"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "14:10"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "14:24"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-10",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "14:30"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "14:40"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "14:50"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "15:00"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "15:03"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "15:08"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "15:13"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "15:20"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "15:34"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-11",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "15:30"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "15:40"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "15:50"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "16:00"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "16:03"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "16:08"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "16:13"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "16:20"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "16:34"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-12",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "16:20"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "16:30"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "16:40"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "16:50"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "16:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "16:58"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "17:03"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "17:10"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "17:24"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-13",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "17:20"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "17:30"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "17:40"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "17:50"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "17:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "17:58"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "18:03"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "18:10"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "18:24"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-14",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "17:40"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "17:50"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "18:00"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "18:10"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "18:13"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "18:18"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "18:23"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "18:30"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "18:44"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-15",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "18:30"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "18:40"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "18:50"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "19:00"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "19:03"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "19:08"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "19:13"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "19:20"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "19:34"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-weekdays-full-16",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "19:35"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "19:45"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "19:55"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "20:05"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "20:08"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "20:13"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "20:18"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "20:25"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "20:39"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-0",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "06:35"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "06:43"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "06:53"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "07:00"
         }
       ]
     },
@@ -451,6 +1195,678 @@
       ]
     },
     {
+      "id": "l3-inn-weekdays-full-5",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "09:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "09:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "09:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "09:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "09:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "09:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "10:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "10:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "10:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-6",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "10:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "10:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "10:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "10:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "10:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "10:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "11:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "11:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "11:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-7",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "11:35"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "11:45"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "11:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "11:58"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "12:04"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "12:10"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "12:18"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "12:28"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "12:35"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-8",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "12:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "12:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "12:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "12:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "12:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "12:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "13:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "13:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "13:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-9",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "13:30"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "13:40"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "13:48"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "13:53"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "13:59"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "14:05"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "14:13"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "14:23"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "14:30"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-10",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "14:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "14:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "14:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "14:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "14:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "14:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "15:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "15:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "15:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-11",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "15:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "15:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "15:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "15:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "15:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "15:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "16:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "16:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "16:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-12",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "16:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "16:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "16:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "16:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "16:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "16:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "17:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "17:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "17:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-13",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "16:35"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "16:45"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "16:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "16:58"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "17:04"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "17:10"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "17:18"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "17:28"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "17:35"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-14",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "17:30"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "17:40"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "17:48"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "17:53"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "17:59"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "18:05"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "18:13"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "18:23"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "18:30"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-15",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "18:35"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "18:45"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "18:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "18:58"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "19:04"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "19:10"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "19:18"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "19:28"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "19:35"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-weekdays-full-16",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "weekdays",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "19:00"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "19:10"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "19:18"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "19:23"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "19:29"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "19:35"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "19:43"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "19:53"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "20:00"
+        }
+      ]
+    },
+    {
       "id": "l3-out-saturday-0720-0",
       "line": "3",
       "direction": "Telheiro → Ponte da Pedra",
@@ -559,6 +1975,47 @@
           "stopId": "mobilis:l3:ponte-pedra",
           "stopName": "Ponte da Pedra",
           "time": "10:39"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-saturday-full-2",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "12:05"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "12:08"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "12:13"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "12:18"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "12:25"
+        },
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "12:39"
         }
       ]
     },
@@ -727,6 +2184,414 @@
           "stopId": "mobilis:l3:ponte-pedra",
           "stopName": "Ponte da Pedra",
           "time": "18:24"
+        }
+      ]
+    },
+    {
+      "id": "l3-out-saturday-full-6",
+      "line": "3",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "19:35"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "19:45"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "19:55"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "20:05"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-saturday-0620-0",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "06:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "06:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "06:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "06:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "06:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "06:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "07:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "07:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "07:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-saturday-0825-1",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "08:25"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "08:35"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "08:43"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "08:48"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "08:54"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "09:00"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "09:08"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "09:18"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "09:25"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-saturday-full-2",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "11:35"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "11:45"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "11:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "11:58"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "12:04"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "12:10"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-saturday-1330-2",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "13:30"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "13:40"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "13:48"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "13:53"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "13:59"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "14:05"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "14:13"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "14:23"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "14:30"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-saturday-1520-3",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "15:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "15:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "15:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "15:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "15:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "15:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "16:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "16:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "16:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-saturday-1620-4",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "16:20"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "16:30"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "16:38"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "16:43"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "16:49"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "16:55"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "17:03"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "17:13"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "17:20"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-saturday-1835-5",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "saturday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l3:ponte-pedra",
+          "stopName": "Ponte da Pedra",
+          "time": "18:35"
+        },
+        {
+          "stopId": "mobilis:l1:afonso-lopes",
+          "stopName": "Escola Afonso Lopes Vieira",
+          "time": "18:45"
+        },
+        {
+          "stopId": "mobilis:l3:marrazes",
+          "stopName": "Marrazes",
+          "time": "18:53"
+        },
+        {
+          "stopId": "mobilis:l3:marinheiros",
+          "stopName": "Marinheiros",
+          "time": "18:58"
+        },
+        {
+          "stopId": "mobilis:l3:quinta-bispo",
+          "stopName": "Quinta do Bispo",
+          "time": "19:04"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "19:10"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "19:18"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "19:28"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "19:35"
         }
       ]
     },
@@ -955,338 +2820,64 @@
       ]
     },
     {
-      "id": "l3-inn-saturday-0620-0",
+      "id": "l3-out-sunday-full-4",
       "line": "3",
-      "direction": "Ponte da Pedra → Telheiro",
-      "days": "saturday",
+      "direction": "Telheiro → Ponte da Pedra",
+      "days": "sunday",
       "validFrom": "20260901",
       "validUntil": "20261231",
       "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
       "stops": [
-        {
-          "stopId": "mobilis:l3:ponte-pedra",
-          "stopName": "Ponte da Pedra",
-          "time": "06:20"
-        },
-        {
-          "stopId": "mobilis:l1:afonso-lopes",
-          "stopName": "Escola Afonso Lopes Vieira",
-          "time": "06:30"
-        },
-        {
-          "stopId": "mobilis:l3:marrazes",
-          "stopName": "Marrazes",
-          "time": "06:38"
-        },
-        {
-          "stopId": "mobilis:l3:marinheiros",
-          "stopName": "Marinheiros",
-          "time": "06:43"
-        },
-        {
-          "stopId": "mobilis:l3:quinta-bispo",
-          "stopName": "Quinta do Bispo",
-          "time": "06:49"
-        },
-        {
-          "stopId": "mobilis:l7:estadio",
-          "stopName": "Av. Bernardo Pimenta (Estádio)",
-          "time": "06:55"
-        },
-        {
-          "stopId": "mobilis:l3:largo-republica",
-          "stopName": "Largo da República",
-          "time": "07:03"
-        },
-        {
-          "stopId": "mobilis:l3:cruz-areia",
-          "stopName": "Cruz da Areia",
-          "time": "07:13"
-        },
-        {
-          "stopId": "mobilis:l3:telheiro",
-          "stopName": "Telheiro",
-          "time": "07:20"
-        }
-      ]
-    },
-    {
-      "id": "l3-inn-saturday-0825-1",
-      "line": "3",
-      "direction": "Ponte da Pedra → Telheiro",
-      "days": "saturday",
-      "validFrom": "20260901",
-      "validUntil": "20261231",
-      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
-      "stops": [
-        {
-          "stopId": "mobilis:l3:ponte-pedra",
-          "stopName": "Ponte da Pedra",
-          "time": "08:25"
-        },
-        {
-          "stopId": "mobilis:l1:afonso-lopes",
-          "stopName": "Escola Afonso Lopes Vieira",
-          "time": "08:35"
-        },
-        {
-          "stopId": "mobilis:l3:marrazes",
-          "stopName": "Marrazes",
-          "time": "08:43"
-        },
-        {
-          "stopId": "mobilis:l3:marinheiros",
-          "stopName": "Marinheiros",
-          "time": "08:48"
-        },
-        {
-          "stopId": "mobilis:l3:quinta-bispo",
-          "stopName": "Quinta do Bispo",
-          "time": "08:54"
-        },
-        {
-          "stopId": "mobilis:l7:estadio",
-          "stopName": "Av. Bernardo Pimenta (Estádio)",
-          "time": "09:00"
-        },
-        {
-          "stopId": "mobilis:l3:largo-republica",
-          "stopName": "Largo da República",
-          "time": "09:08"
-        },
-        {
-          "stopId": "mobilis:l3:cruz-areia",
-          "stopName": "Cruz da Areia",
-          "time": "09:18"
-        },
-        {
-          "stopId": "mobilis:l3:telheiro",
-          "stopName": "Telheiro",
-          "time": "09:25"
-        }
-      ]
-    },
-    {
-      "id": "l3-inn-saturday-1330-2",
-      "line": "3",
-      "direction": "Ponte da Pedra → Telheiro",
-      "days": "saturday",
-      "validFrom": "20260901",
-      "validUntil": "20261231",
-      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
-      "stops": [
-        {
-          "stopId": "mobilis:l3:ponte-pedra",
-          "stopName": "Ponte da Pedra",
-          "time": "13:30"
-        },
-        {
-          "stopId": "mobilis:l1:afonso-lopes",
-          "stopName": "Escola Afonso Lopes Vieira",
-          "time": "13:40"
-        },
-        {
-          "stopId": "mobilis:l3:marrazes",
-          "stopName": "Marrazes",
-          "time": "13:48"
-        },
-        {
-          "stopId": "mobilis:l3:marinheiros",
-          "stopName": "Marinheiros",
-          "time": "13:53"
-        },
-        {
-          "stopId": "mobilis:l3:quinta-bispo",
-          "stopName": "Quinta do Bispo",
-          "time": "13:59"
-        },
-        {
-          "stopId": "mobilis:l7:estadio",
-          "stopName": "Av. Bernardo Pimenta (Estádio)",
-          "time": "14:05"
-        },
-        {
-          "stopId": "mobilis:l3:largo-republica",
-          "stopName": "Largo da República",
-          "time": "14:13"
-        },
-        {
-          "stopId": "mobilis:l3:cruz-areia",
-          "stopName": "Cruz da Areia",
-          "time": "14:23"
-        },
-        {
-          "stopId": "mobilis:l3:telheiro",
-          "stopName": "Telheiro",
-          "time": "14:30"
-        }
-      ]
-    },
-    {
-      "id": "l3-inn-saturday-1520-3",
-      "line": "3",
-      "direction": "Ponte da Pedra → Telheiro",
-      "days": "saturday",
-      "validFrom": "20260901",
-      "validUntil": "20261231",
-      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
-      "stops": [
-        {
-          "stopId": "mobilis:l3:ponte-pedra",
-          "stopName": "Ponte da Pedra",
-          "time": "15:20"
-        },
-        {
-          "stopId": "mobilis:l1:afonso-lopes",
-          "stopName": "Escola Afonso Lopes Vieira",
-          "time": "15:30"
-        },
-        {
-          "stopId": "mobilis:l3:marrazes",
-          "stopName": "Marrazes",
-          "time": "15:38"
-        },
-        {
-          "stopId": "mobilis:l3:marinheiros",
-          "stopName": "Marinheiros",
-          "time": "15:43"
-        },
-        {
-          "stopId": "mobilis:l3:quinta-bispo",
-          "stopName": "Quinta do Bispo",
-          "time": "15:49"
-        },
-        {
-          "stopId": "mobilis:l7:estadio",
-          "stopName": "Av. Bernardo Pimenta (Estádio)",
-          "time": "15:55"
-        },
-        {
-          "stopId": "mobilis:l3:largo-republica",
-          "stopName": "Largo da República",
-          "time": "16:03"
-        },
-        {
-          "stopId": "mobilis:l3:cruz-areia",
-          "stopName": "Cruz da Areia",
-          "time": "16:13"
-        },
-        {
-          "stopId": "mobilis:l3:telheiro",
-          "stopName": "Telheiro",
-          "time": "16:20"
-        }
-      ]
-    },
-    {
-      "id": "l3-inn-saturday-1620-4",
-      "line": "3",
-      "direction": "Ponte da Pedra → Telheiro",
-      "days": "saturday",
-      "validFrom": "20260901",
-      "validUntil": "20261231",
-      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
-      "stops": [
-        {
-          "stopId": "mobilis:l3:ponte-pedra",
-          "stopName": "Ponte da Pedra",
-          "time": "16:20"
-        },
-        {
-          "stopId": "mobilis:l1:afonso-lopes",
-          "stopName": "Escola Afonso Lopes Vieira",
-          "time": "16:30"
-        },
-        {
-          "stopId": "mobilis:l3:marrazes",
-          "stopName": "Marrazes",
-          "time": "16:38"
-        },
-        {
-          "stopId": "mobilis:l3:marinheiros",
-          "stopName": "Marinheiros",
-          "time": "16:43"
-        },
-        {
-          "stopId": "mobilis:l3:quinta-bispo",
-          "stopName": "Quinta do Bispo",
-          "time": "16:49"
-        },
-        {
-          "stopId": "mobilis:l7:estadio",
-          "stopName": "Av. Bernardo Pimenta (Estádio)",
-          "time": "16:55"
-        },
-        {
-          "stopId": "mobilis:l3:largo-republica",
-          "stopName": "Largo da República",
-          "time": "17:03"
-        },
-        {
-          "stopId": "mobilis:l3:cruz-areia",
-          "stopName": "Cruz da Areia",
-          "time": "17:13"
-        },
-        {
-          "stopId": "mobilis:l3:telheiro",
-          "stopName": "Telheiro",
-          "time": "17:20"
-        }
-      ]
-    },
-    {
-      "id": "l3-inn-saturday-1835-5",
-      "line": "3",
-      "direction": "Ponte da Pedra → Telheiro",
-      "days": "saturday",
-      "validFrom": "20260901",
-      "validUntil": "20261231",
-      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
-      "stops": [
-        {
-          "stopId": "mobilis:l3:ponte-pedra",
-          "stopName": "Ponte da Pedra",
-          "time": "18:35"
-        },
-        {
-          "stopId": "mobilis:l1:afonso-lopes",
-          "stopName": "Escola Afonso Lopes Vieira",
-          "time": "18:45"
-        },
-        {
-          "stopId": "mobilis:l3:marrazes",
-          "stopName": "Marrazes",
-          "time": "18:53"
-        },
-        {
-          "stopId": "mobilis:l3:marinheiros",
-          "stopName": "Marinheiros",
-          "time": "18:58"
-        },
-        {
-          "stopId": "mobilis:l3:quinta-bispo",
-          "stopName": "Quinta do Bispo",
-          "time": "19:04"
-        },
-        {
-          "stopId": "mobilis:l7:estadio",
-          "stopName": "Av. Bernardo Pimenta (Estádio)",
-          "time": "19:10"
-        },
-        {
-          "stopId": "mobilis:l3:largo-republica",
-          "stopName": "Largo da República",
-          "time": "19:18"
-        },
-        {
-          "stopId": "mobilis:l3:cruz-areia",
-          "stopName": "Cruz da Areia",
-          "time": "19:28"
-        },
         {
           "stopId": "mobilis:l3:telheiro",
           "stopName": "Telheiro",
           "time": "19:35"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "19:45"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "19:55"
+        },
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "20:05"
+        }
+      ]
+    },
+    {
+      "id": "l3-inn-sunday-full-0",
+      "line": "3",
+      "direction": "Ponte da Pedra → Telheiro",
+      "days": "sunday",
+      "validFrom": "20260901",
+      "validUntil": "20261231",
+      "source": "https://mobilis.pt/wp-content/uploads/2016/04/linha-3.pdf",
+      "stops": [
+        {
+          "stopId": "mobilis:l7:estadio",
+          "stopName": "Av. Bernardo Pimenta (Estádio)",
+          "time": "08:40"
+        },
+        {
+          "stopId": "mobilis:l3:largo-republica",
+          "stopName": "Largo da República",
+          "time": "08:48"
+        },
+        {
+          "stopId": "mobilis:l3:cruz-areia",
+          "stopName": "Cruz da Areia",
+          "time": "08:58"
+        },
+        {
+          "stopId": "mobilis:l3:telheiro",
+          "stopName": "Telheiro",
+          "time": "09:05"
         }
       ]
     },
