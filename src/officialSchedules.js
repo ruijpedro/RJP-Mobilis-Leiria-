@@ -1,3 +1,4 @@
+import {legacyOfficialTripIds} from './legacyOfficialTripIds.js';
 // Importação de horários oficiais previamente transcritos e verificados.
 // Nunca inferir minutos intermediários a partir de imagens esquemáticas.
 const validTime=t=>/^([01]\d|2[0-9]):[0-5]\d(?::[0-5]\d)?$/.test(String(t||''));
@@ -67,6 +68,7 @@ export function portuguesePublicHolidays(year){
 export function officialSchedulesToGTFS(payload){
  const services=validateOfficialSchedule(payload).map(s=>({...s,line:String(s.line)==='3'&&s.direction.startsWith('Telheiro →')?'23':String(s.line)==='6'&&s.direction.startsWith('Parceiros (Azoia) →')?'26':s.line}));
  const shared=sharedOfficialStopIds(services);
+ const preserveLegacy=services.some(s=>Object.hasOwn(legacyOfficialTripIds,s.id));
  const routes=[],stops=[],trips=[],stopTimes=[],calendar=[],calendarDates=[];
  const routeSeen=new Set(),stopSeen=new Set();
  const dayMask={
@@ -77,8 +79,9 @@ export function officialSchedulesToGTFS(payload){
  for(const [index,service] of services.entries()){
    const routeId='mobilis-official-'+service.line;
    if(!routeSeen.has(routeId)){routeSeen.add(routeId);routes.push({route_id:routeId,route_short_name:String(service.line),route_long_name:service.direction});}
-   const serviceId='official-service-'+index;
-   const tripId='official-trip-'+index;
+   const identity=preserveLegacy?(Object.hasOwn(legacyOfficialTripIds,service.id)?String(legacyOfficialTripIds[service.id]):'added-'+encodeURIComponent(service.id||String(index))):String(index);
+   const serviceId='official-service-'+identity;
+   const tripId='official-trip-'+identity;
    const weekly=Object.fromEntries(order.map((day,i)=>[day,String(dayMask[service.days][i])]));
    calendar.push({service_id:serviceId,start_date:service.validFrom,end_date:service.validUntil,...weekly});
    // National public holidays: Sunday service for Mobilis official schedules only.
