@@ -64,8 +64,8 @@ export function estimatedVehicles(index,data,now=new Date(),diagnostic=null){
     result.push({id:trip.trip_id+':'+serviceDay.toDateString(),tripId:trip.trip_id,serviceDate:serviceDateKey(serviceDay),directionId:trip.direction_id==null||trip.direction_id===''?null:String(trip.direction_id),
      line:route?.route_short_name||'?',routeId:trip.route_id,headsign:trip.trip_headsign||route?.route_long_name||'',
      lat:point[0],lon:point[1],
-     nextStop:b.name,nextArrival:b.arrival_time,etaMinutes:Math.ceil((b.arrival-t)/60),
-     nextIndex:i+1,totalStops:rows.length,finalArrival:rows.at(-1).arrival_time,previousStops:rows.slice(0,i+1).map(r=>({sequence:r.stop_sequence,name:r.name,time:String(r.arrival_time||'').slice(0,5)})),progress:Math.round(100*(i+f)/(rows.length-1)),remainingStops:rows.slice(i+1).filter(r=>Number.isFinite(r.arrival)&&r.arrival>=t).map(r=>({sequence:r.stop_sequence,name:r.name,time:r.arrival_time.slice(0,5),minutes:Math.ceil((r.arrival-t)/60)})),
+     nextStop:b.name,nextArrival:b.arrival_time,etaSeconds:b.arrival-t,etaMinutes:Math.ceil((b.arrival-t)/60),
+     nextIndex:i+1,totalStops:rows.length,finalArrival:rows.at(-1).arrival_time,previousStops:rows.slice(0,i+1).map(r=>({sequence:r.stop_sequence,name:r.name,time:String(r.arrival_time||'').slice(0,5)})),progress:Math.round(100*(i+f)/(rows.length-1)),remainingStops:rows.slice(i+1).filter(r=>Number.isFinite(r.arrival)&&r.arrival>=t).map(r=>({sequence:r.stop_sequence,name:r.name,time:r.arrival_time.slice(0,5),scheduledSeconds:r.arrival,remainingSeconds:r.arrival-t,minutes:Math.ceil((r.arrival-t)/60)})),
      positionSource:'scheduled',geometry:gap?(bridge?'anchor-route-approximation':'anchor-approximation'):a.officialPath?'gtfs-shape':a.path?'osm-approximation':'straight-line',estimated:true});
     break;
    }
