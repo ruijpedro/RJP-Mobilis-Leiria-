@@ -1,8 +1,8 @@
 {
   "appId": "pt.rjp.mobilisleiria",
-  "version": "1.16.0",
+  "version": "2.0.0",
   "minNativeVersion": "1.10.17",
-  "url": "https://github.com/ruijpedro/RJP-Mobilis-Leiria-/releases/download/ota-v1.16.0/rjp-mobilis-ota-v1.16.0.zip",
-  "checksum": "d280d0ae4a5f72dbb45f2d2323583bf66690ddc8a1fa409cf253a9da3a0c5002",
-  "notes": "RJP Mobilis: motor h\u00edbrido preparado para fontes autorizadas, identifica\u00e7\u00e3o da origem e prote\u00e7\u00e3o contra limites de pedidos. 1.16.0"
+  "url": "https://github.com/ruijpedro/RJP-Mobilis-Leiria-/releases/download/ota-v2.0.0/rjp-mobilis-ota-v2.0.0.zip",
+  "checksum": "656b749d2b632d2f086a1783b1dc8811a448dcc48eb39197f65e421bb77080ba",
+  "notes": "RJP Mobilis: motor h\u00edbrido consolidado, previs\u00f5es por atraso oficial e diagn\u00f3stico de cobertura por linha. 2.0.0"
 }
