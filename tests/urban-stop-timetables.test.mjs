@@ -17,7 +17,9 @@ const wed=new Date(2026,10,4,6,30);
 const officialStopId=name=>{const found=data.stops.find(s=>s.stop_name===name);assert.ok(found,'Paragem em falta: '+name);return found.stop_id;};
 test('11 linhas integradas com circulação e calendário',()=>{
  assert.deepEqual([...new Set(data.routes.map(r=>r.route_short_name))].sort(),['1','2','23','26','3','4','5','6','7','8','9']);
- assert.equal(data.trips.length,90+51+27+19+33);
+ assert.equal(data.trips.length,90+51+58+19+33);
+ assert.equal(data.trips.length,all.services.length);
+ assert.equal(new Set(data.trips.map(t=>t.trip_id)).size,data.trips.length);
 });
 test('linha 1: partida 06:40 e chegada 08:00 nos pontos de referência publicados',()=>{
  const trips=plan(data,officialStopId('Av. Bernardo Pimenta (Estádio)'),officialStopId('Campus 2 ULO'),wed);
