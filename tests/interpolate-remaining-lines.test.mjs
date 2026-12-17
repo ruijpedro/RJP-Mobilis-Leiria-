@@ -32,10 +32,9 @@ test('não duplica viagens nem altera horas oficiais',()=>{
  }
 });
 test('sentido de regresso da linha 6 não é interpolado com rota só de ida',()=>{
- const returning=new Set(selected.filter(s=>s.line==='6'&&s.direction.includes('→ Leiria')).map(s=>s.id));
- // Os IDs de trip GTFS foram gerados por índice da seleção.
- for(const [index,service] of selected.entries())if(returning.has(service.id))
-   assert.equal(enriched.stopTimes.filter(st=>st.trip_id==='official-trip-'+index&&st.timeIsEstimated).length,0);
+ const returning=data.trips.filter(t=>t.route_id==='mobilis-official-26');
+ assert.ok(returning.length>0);
+ for(const trip of returning)assert.equal(enriched.stopTimes.filter(st=>st.trip_id===trip.trip_id&&st.timeIsEstimated).length,0);
 });
 test('nunca atribui estimativa fora das âncoras oficiais da mesma viagem',()=>{
  for(const trip of data.trips){
