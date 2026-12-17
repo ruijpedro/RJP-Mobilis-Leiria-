@@ -78,7 +78,8 @@ test('excerto da linha 23 interpola apenas entre Largo da República e Estádio'
  const line3=officialSchedulesToGTFS({schemaVersion:1,services:outbound});
  const result=interpolatePublishedStops(line3,published);
  assert.ok(result.estimatedStopTimes>0);
- const trip=line3.trips[0].trip_id;
+ const trip=line3.trips.find(t=>line3.stopTimes.some(s=>s.trip_id===t.trip_id&&s.departure_time==='07:20:00'&&s.stop_id==='mobilis:l3:largo-republica')&&line3.stopTimes.some(s=>s.trip_id===t.trip_id&&s.departure_time==='07:30:00'&&s.stop_id==='mobilis:l7:estadio'))?.trip_id;
+ assert.ok(trip,'Circulação com ambas as âncoras publicadas');
  const original=line3.stopTimes.filter(x=>x.trip_id===trip);
  const estimated=result.stopTimes.filter(x=>x.trip_id===trip&&x.timeIsEstimated);
  assert.ok(estimated.length>0);
