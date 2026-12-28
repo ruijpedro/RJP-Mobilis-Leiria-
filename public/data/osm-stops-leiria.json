@@ -1460,8 +1460,8 @@
  {
   "stop_id": "osm:node:9812092416",
   "stop_name": "Paragem sem nome",
-  "stop_lat": "39.7149023",
-  "stop_lon": "-8.8318864",
+  "stop_lat": "39.7149848",
+  "stop_lon": "-8.8318095",
   "osm": true,
   "ref": "",
   "operator": ""
@@ -2170,7 +2170,7 @@
  },
  {
   "stop_id": "osm:node:11828196375",
-  "stop_name": "X Rua 13 de Junho",
+  "stop_name": "Rua 13 de Junho",
   "stop_lat": "39.7605497",
   "stop_lon": "-8.7835513",
   "osm": true,
@@ -2605,6 +2605,15 @@
   "stop_name": "Paragem sem nome",
   "stop_lat": "39.7423292",
   "stop_lon": "-8.723071",
+  "osm": true,
+  "ref": "",
+  "operator": ""
+ },
+ {
+  "stop_id": "osm:node:14384706055",
+  "stop_name": "Paragem sem nome",
+  "stop_lat": "39.6880122",
+  "stop_lon": "-8.8799625",
   "osm": true,
   "ref": "",
   "operator": ""
