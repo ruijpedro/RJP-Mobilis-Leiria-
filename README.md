@@ -158,3 +158,13 @@ Ao primeiro arranque, a app apresenta uma explicação e botão para pedir autor
 ## RC3.2 — correção dos testes GTFS
 Os testes de demonstração de transbordos e atrasos incluem agora calendários GTFS explícitos. Foi reposta a cobertura de `src/mapdata.js` e os respetivos testes. A aplicação continua a recusar previsões sem calendário confirmado.
 A instalação de npm e compilação Android devem ser validadas no GitHub Actions.
+
+## V2.1.0 — GTFS oficial da CIM Região de Leiria (NAP)
+
+- Fonte original: [ficha NAP/IMT 10230](https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/10230), licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Atribuição: **Mobilis — CIM Região de Leiria (NAP Portugal)**; adaptação técnica para consulta offline.
+- Edição incorporada: 20261204, vigente de 05/12/2026 a 31/12/2027. Nove linhas, 237 paragens, 257 viagens no calendário, 9 654 passagens e 7 418 pontos de traçado. As horas com `timepoint=0` são aproximadas na própria fonte (≈). Não existe informação de GPS em direto neste ZIP.
+- A base de arranque está em `public/data/mobilis-official.json`: metadados, SHA-256 e bytes ZIP originais em base64, sem alterar o arquivo. O cliente valida os bytes, usa o calendário e as exceções dentro da validade de `feed_info` e guarda a base oficial separadamente em IndexedDB. A base importada manualmente e os favoritos não são apagados.
+- A app verifica a fonte publicada no repositório, no máximo, uma vez por dia e também a pedido através de «Dados > Atualizar base de horários». Substitui apenas uma edição validada, sem regredir a versão. Falhas de rede preservam a última base válida. O mapa e o motor de posição estimada dão prioridade às paragens e traçados GTFS.
+- O workflow `update-official-gtfs.yml` consulta semanalmente o ficheiro Drive referido na ficha NAP e valida-o antes de alterar a base. Se o fornecedor mudar o ID do ficheiro ou os termos de acesso, deve atualizar-se o URL do workflow após confirmar novamente a publicação oficial. A versão OTA não é alterada por este workflow.
+- Horários, paragens, planeador e estimativas funcionam com a base local após o arranque. Os mosaicos cartográficos OSM e outras fontes online exigem rede; o arranque completo da WebApp sem rede continua dependente da cache do navegador. Não garantimos posição GPS nem cumprimento efetivo do horário.
+- Testes: `npm test` e `python scripts/build_official_gtfs.py mobilis.zip public/data/mobilis-official.json`. A compilação APK e a publicação OTA são etapas independentes.

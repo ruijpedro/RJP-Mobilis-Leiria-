@@ -44,5 +44,5 @@ export function findJourneyOptions(data,origin,destination,date,{fromId='',toId=
    const arrival=a.time-b.time;
    return arrival||a.transfers-b.transfers||a.journeyMinutes-b.journeyMinutes;
  }).slice(0,32);
- return {routes,origins,destinations,reason:routes.length?'':'Não existem ligações confirmadas nestes horários. A base incluída é parcial; para outros autocarros é necessário um GTFS válido e completo.'};
+ return {routes,origins,destinations,reason:routes.length?'':'Não existem ligações confirmadas nestes horários. Confirma a data, o sentido e os horários publicados pelo operador.'};
 }

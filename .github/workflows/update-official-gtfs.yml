@@ -1,0 +1,32 @@
+name: Atualizar GTFS oficial Mobilis
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: mobilis-official-gtfs
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Obter ZIP publicado na ficha NAP 10230
+        run: |
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 120 \
+            'https://drive.usercontent.google.com/download?id=1B2HDu9DQZPvmySjcM4W3lVAn-d9FBAKe&export=download&confirm=t' \
+            --output "${RUNNER_TEMP}/mobilis.zip"
+      - name: Validar fonte antes de substituir a base
+        run: python scripts/build_official_gtfs.py "${RUNNER_TEMP}/mobilis.zip" public/data/mobilis-official.json
+      - name: Publicar apenas uma alteração validada
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/mobilis-official.json
+          git diff --cached --quiet || (git commit -m 'Atualizar GTFS oficial Mobilis (NAP)' && git push)
