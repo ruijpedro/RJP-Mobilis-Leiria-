@@ -1,6 +1,6 @@
 import JSZip from 'jszip';
 export function csvParse(source){const rows=[];let row=[],field='',quote=false;for(let i=0;i<source.length;i++){const c=source[i];if(c==='"'){if(quote&&source[i+1]==='"'){field+='"';i++}else quote=!quote}else if(c===','&&!quote){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&source[i+1]==='\n')i++;row.push(field);if(row.some(Boolean))rows.push(row);row=[];field=''}else field+=c}row.push(field);if(row.some(Boolean))rows.push(row);const headers=(rows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));return rows.map(r=>Object.fromEntries(headers.map((h,j)=>[h,r[j]??''])))}
-export async function importGTFS(file){const zip=await JSZip.loadAsync(file);const read=async n=>{const f=Object.values(zip.files).find(f=>f.name.toLowerCase().split('/').pop()===n);return f?csvParse(await f.async('string')):[]};const [stops,routes,trips,stopTimes,calendar,calendarDates,shapes]=await Promise.all(['stops.txt','routes.txt','trips.txt','stop_times.txt','calendar.txt','calendar_dates.txt','shapes.txt'].map(read));if(!stops.length||!routes.length||!trips.length||!stopTimes.length)throw Error('GTFS incompleto: são necessários stops, routes, trips e stop_times.');return{stops,routes,trips,stopTimes,calendar,calendarDates,shapes,updatedAt:new Date().toISOString(),source:file.name}}
+export async function importGTFS(file){const zip=await JSZip.loadAsync(file);const read=async n=>{const f=Object.values(zip.files).find(f=>f.name.toLowerCase().split('/').pop()===n);return f?csvParse(await f.async('string')):[]};const [stops,routes,trips,stopTimes,calendar,calendarDates,shapes,feedInfo,agency]=await Promise.all(['stops.txt','routes.txt','trips.txt','stop_times.txt','calendar.txt','calendar_dates.txt','shapes.txt','feed_info.txt','agency.txt'].map(read));if(!stops.length||!routes.length||!trips.length||!stopTimes.length)throw Error('GTFS incompleto: são necessários stops, routes, trips e stop_times.');return{stops,routes,trips,stopTimes,calendar,calendarDates,shapes,feedInfo,agency,updatedAt:new Date().toISOString(),source:file.name}}
 export function seconds(time){const p=String(time||'').split(':').map(Number);return p.length>=2&&p.every(Number.isFinite)?p[0]*3600+p[1]*60+(p[2]||0):NaN}
 export function activeService(service,date,calendar,calendarDates){const d=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('');const override=calendarDates.find(c=>c.service_id===service&&c.date===d);if(override)return override.exception_type==='1';const c=calendar.find(c=>c.service_id===service);if(!c)return false;const day=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][date.getDay()];return c.start_date<=d&&d<=c.end_date&&c[day]==='1'}
 export function upcoming(data,stopId,date=new Date(),limit=20){const trips=new Map(data.trips.map(t=>[t.trip_id,t]));const route=new Map(data.routes.map(r=>[r.route_id,r]));const since=date.getHours()*3600+date.getMinutes()*60;return data.stopTimes.filter(s=>s.stop_id===stopId&&seconds(s.departure_time)>=since).flatMap(s=>{const t=trips.get(s.trip_id);if(!t||!activeService(t.service_id,date,data.calendar,data.calendarDates))return [];const r=route.get(t.route_id);return[{time:s.departure_time,line:r?.route_short_name||r?.route_long_name||'?',headsign:t.trip_headsign||r?.route_long_name||'',tripId:t.trip_id,estimated:!!s.timeIsEstimated}]}).sort((a,b)=>seconds(a.time)-seconds(b.time)).slice(0,limit)}
@@ -36,12 +36,20 @@ export function plan(data,fromId,toId,date=new Date(),maxTransfers=2,delays={},w
    }
  }
  for(const options of boardings.values())options.sort((a,b)=>a.departure-b.departure);
- const collected=[];
- let frontier=[{stop:fromId,time:dep,legs:[],used:new Set()}];
- const signature=state=>state.legs.map(l=>l.tripId+':'+l.from+':'+l.to).join('|');
+ const collected=[], collectedKeys=new Set();
+ const maxResults=32;
+ const cutoff=()=>collected.length>=maxResults?collected.at(-1).time:Infinity;
+ let frontier=[{stop:fromId,time:dep,legs:[],used:new Set(),key:''}];
+ function collect(state){
+   if(collectedKeys.has(state.key)){const i=collected.findIndex(x=>x.key===state.key);if(collected[i].time<=state.time)return;collected.splice(i,1);}
+   collectedKeys.add(state.key);collected.push(state);
+   collected.sort((a,b)=>a.time-b.time||a.legs.length-b.legs.length);
+   if(collected.length>maxResults)collectedKeys.delete(collected.pop().key);
+ }
  for(let depth=0;depth<=Math.max(0,Math.min(2,maxTransfers))&&frontier.length;depth++){
    const next=new Map();
    for(const state of frontier){
+     if(state.time>cutoff())continue;
      const candidates=[{stop:state.stop,walk:null},...(depth>0?(walkingTransfers.get(state.stop)||[]).map(w=>({stop:w.to,walk:w})):[])];
      for(const candidate of candidates){
      for(const option of boardings.get(candidate.stop)||[]){
@@ -50,48 +58,41 @@ export function plan(data,fromId,toId,date=new Date(),maxTransfers=2,delays={},w
        const estimatedTransfer=depth>0&&!!(state.legs.at(-1)?.estimated||option.stops[option.i]?.timeIsEstimated);
        const earliest=state.time+(candidate.walk?Math.max(candidate.walk.totalSeconds,estimatedTransfer?600:120):(depth?(estimatedTransfer?600:120):0));
        if(option.departure<earliest)continue;
-       if(option.departure>dep+18*3600)break;
+       if(option.departure>dep+18*3600||option.departure>cutoff())break;
        if(state.used.has(option.trip.trip_id))continue;
        const {trip,stops,i,offset,departure}=option;
        for(let j=i+1;j<stops.length;j++){
          const arrival=seconds(stops[j].arrival_time)+offset;
-         if(!Number.isFinite(arrival)||arrival<departure)continue;
+         if(!Number.isFinite(arrival)||arrival<departure||arrival>cutoff())continue;
+         const atDestination=stops[j].stop_id===toId;
+         if(!atDestination&&depth===maxTransfers)continue;
+         const choices=atDestination?null:(next.get(stops[j].stop_id)||[]);
+         if(choices&&choices.length>=8&&arrival>choices.at(-1).time)continue;
+         const key=state.key+(state.key?'|':'')+trip.trip_id+':'+candidate.stop+':'+stops[j].stop_id;
+         if(choices?.some(x=>x.key===key))continue;
          const line=routeMap.get(trip.route_id);
          const leg={line:line?.route_short_name||line?.route_long_name||'?',
            from:candidate.stop,to:stops[j].stop_id,walkingTransfer:candidate.walk,
            departure:formatGTFSSeconds(departure),arrival:formatGTFSSeconds(arrival),
            scheduledDeparture:stops[i].departure_time,scheduledArrival:stops[j].arrival_time,
            delayMinutes:offset/60,headsign:trip.trip_headsign||'',tripId:trip.trip_id,sourceUrl:trip.sourceUrl||null,estimated:!!(candidate.walk||stops[i].timeIsEstimated||stops[j].timeIsEstimated)};
-         const item={stop:leg.to,time:arrival,legs:[...state.legs,leg],used:new Set([...state.used,trip.trip_id])};
-         if(item.stop===toId){collected.push(item);continue;}
-         if(depth===maxTransfers)continue;
-         const choices=next.get(item.stop)||[];
-         if(!choices.some(x=>signature(x)===signature(item))){
-           choices.push(item);
-           choices.sort((a,b)=>a.time-b.time||a.legs.length-b.legs.length);
-           // Guardar alternativas distintas, não apenas a primeira chegada
-           // à paragem; diferentes carreiras podem permitir transbordos.
-           if(choices.length>8)choices.length=8;
-           next.set(item.stop,choices);
-         }
+         const item={stop:leg.to,time:arrival,legs:[...state.legs,leg],used:new Set([...state.used,trip.trip_id]),key};
+         if(atDestination){collect(item);continue;}
+         choices.push(item);
+         choices.sort((a,b)=>a.time-b.time||a.legs.length-b.legs.length);
+         if(choices.length>8)choices.length=8;
+         next.set(item.stop,choices);
        }
      }
    }
    }
    frontier=[...next.values()].flat().sort((a,b)=>a.time-b.time).slice(0,1500);
  }
- const unique=new Map();
- for(const state of collected){
-   const key=signature(state);
-   if(!unique.has(key)||unique.get(key).time>state.time)unique.set(key,state);
- }
- return [...unique.values()]
-  .sort((a,b)=>a.time-b.time||a.legs.length-b.legs.length)
-  .slice(0,32).map(a=>{
+ return collected.slice(0,32).map(a=>{
     const first=a.legs[0],last=a.legs.at(-1);
     const ridingMinutes=a.legs.reduce((n,l)=>n+(durationMinutes(l.departure,l.arrival)||0),0);
     const waitingMinutes=a.legs.slice(1).reduce((n,l,i)=>n+(durationMinutes(a.legs[i].arrival,l.departure)||0),0);
-    return {...a,ridingMinutes,waitingMinutes,
+    const {key,...state}=a;return {...state,ridingMinutes,waitingMinutes,
       journeyMinutes:durationMinutes(first.departure,last.arrival),
       transfers:a.legs.length-1,estimated:a.legs.some(l=>l.estimated),scheduledOnly:!a.legs.some(l=>l.delayMinutes||l.estimated)};
   });
