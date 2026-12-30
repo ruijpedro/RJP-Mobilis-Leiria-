@@ -19,6 +19,8 @@ const acceptableName=s=>s&&s.length>=5&&s!=='paragem sem nome';
 // Com coordenadas, aceitar apenas proximidade + nome igual; sem coordenadas,
 // aceitar um único nome exato, explicitando que o lado da rua é desconhecido.
 export function matchMappedStop(osmStop,gtfsStops,maximumMetres=70){
+  const direct=gtfsStops.find(s=>s.stop_id===osmStop?.stop_id);
+  if(direct&&hasCoordinates(direct))return {status:'position',stop:direct,candidates:[direct]};
   const name=canonicalStopName(osmStop?.stop_name);
   if(!acceptableName(name))return {status:'unmatched',candidates:[],stop:null};
   const exact=gtfsStops.filter(s=>canonicalStopName(s.stop_name)===name);
