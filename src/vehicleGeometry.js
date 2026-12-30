@@ -39,3 +39,22 @@ export function pointOnVehiclePath(path,f){
  }
  return path.at(-1);
 }
+
+// Official GTFS shape_dist_traveled avoids ambiguous projections on circular lines.
+// Distances use the same units in shapes.txt and stop_times.txt.
+export function sliceShapeByDistance(points,from,to){
+ const a=Number(from),b=Number(to);
+ if(from==null||to==null||from===''||to===''||!Number.isFinite(a)||!Number.isFinite(b)||b<=a||!points?.length)return null;
+ if(!points.every((p,i)=>Number.isFinite(p.distance)&&p.point.every(Number.isFinite)&&(!i||p.distance>=points[i-1].distance)))return null;
+ if(a<points[0].distance-.1||b>points.at(-1).distance+.1)return null;
+ function at(d){
+  for(let i=1;i<points.length;i++){
+   const x=points[i-1],y=points[i];
+   if(y.distance<d||y.distance===x.distance)continue;
+   const f=Math.max(0,Math.min(1,(d-x.distance)/(y.distance-x.distance)));
+   return x.point.map((v,j)=>v+f*(y.point[j]-v));
+  }
+  return points.at(-1).point;
+ }
+ return [at(a),...points.filter(p=>p.distance>a&&p.distance<b).map(p=>p.point),at(b)];
+}
