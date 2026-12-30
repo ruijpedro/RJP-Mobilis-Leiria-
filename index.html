@@ -3,6 +3,7 @@
 </head><body><div id="root"><div id="rjp-boot" style="padding:28px;font:16px system-ui;color:#062e59;background:#f5f8fc;min-height:100vh">RJP Mobilis Leiria — a iniciar… <small style="display:block;margin-top:12px">Diagnóstico de arranque v5</small></div></div><script>
 (function(){
  function show(message){
+  if(!document.getElementById('rjp-boot'))return; // erros de rede após o arranque não bloqueiam a consulta offline
   var el=document.getElementById('rjp-startup-error');
   if(!el){el=document.createElement('div');el.id='rjp-startup-error';el.style='position:fixed;z-index:999999;inset:0;overflow:auto;background:#f5f8fc;color:#062e59;padding:28px;font:16px system-ui';document.body.appendChild(el)}
   el.textContent='RJP Mobilis Leiria — erro ao iniciar: '+String(message)+'. Envia esta mensagem para corrigirmos.';
