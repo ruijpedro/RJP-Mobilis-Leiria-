@@ -36,6 +36,12 @@ export function auditMappedStopCoverage(osmStops=[],catalog=null,data=null){
   list.push(stop);digitalStopsByName.set(key,list);
  }
  const rows=(osmStops||[]).map(stop=>{
+  const direct=data?.sourceKind==='official-gtfs'&&(data.stops||[]).some(s=>s.stop_id===stop.stop_id);
+  if(direct){
+   const counts=stopTimesById.get(stop.stop_id)||{published:0,estimated:0};
+   const lines=[...(digitalLinesById.get(stop.stop_id)||[])].sort((a,b)=>a.localeCompare(b,'pt',{numeric:true}));
+   return {stopId:stop.stop_id,name:stop.stop_name,lines,published:counts.published,estimated:counts.estimated,matchingDigitalStopIds:[stop.stop_id],status:counts.published?'horarios-publicados':counts.estimated?'horarios-estimados':'sem-horarios',platformValidated:true};
+  }
   const association=stopLineAssociation(stop,lineIndex);
   const keys=equivalentStopKeys(stop.stop_name);
   const digital=[...new Map(keys.flatMap(key=>digitalStopsByName.get(key)||[]).map(s=>[s.stop_id,s])).values()];
